@@ -113,7 +113,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
           {isLahore
-            ? t("Boundary walls, front elevations, porch pillars, feature walls and floors in {area}: finished by our in-house karigars with a free laser survey, physical sample boards and a stamped 3-year warranty.", { area: name })
+            ? t("Boundary walls, front elevations, porch pillars, feature walls and floors in {area}: finished by our in-house karigars with a free laser survey, physical sample boards and a stamped written warranty.", { area: name })
             : t("Boundary walls, front elevations, porch pillars, feature walls and floors in {area}: finished by our trained karigars with a laser survey, physical sample boards and a stamped written warranty.", { area: name })}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">

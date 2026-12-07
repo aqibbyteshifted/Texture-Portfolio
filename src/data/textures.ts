@@ -169,6 +169,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "wash-terrazzo",
+    image: "/images/stock-wash-terrazzo.jpg",
     name: "Wash Terrazzo",
     shortName: "Terrazzo",
     category: "Wash Terrazzo",
@@ -269,6 +270,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "nugdi-texture",
+    image: "/images/stock-nugdi.jpg",
     name: "Nugdi Texture",
     shortName: "Nugdi",
     category: "Nugdi",
@@ -316,6 +318,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "nova-paint",
+    image: "/images/stock-nova-paint.jpg",
     name: "Nova Paint",
     shortName: "Nova Paint",
     category: "Nova Paint",
@@ -364,6 +367,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "limewash",
+    image: "/images/stock-limewash.jpg",
     name: "Limewash",
     shortName: "Limewash",
     category: "Limewash",
@@ -463,6 +467,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "color-crete",
+    image: "/images/stock-color-crete.jpg",
     name: "Color Crete",
     shortName: "Color Crete",
     category: "Color Crete",
@@ -511,6 +516,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "fair-face",
+    image: "/images/stock-fair-face.jpg",
     name: "Fair Face",
     shortName: "Fair Face",
     category: "Fair Face",
@@ -607,6 +613,7 @@ export const textures: Texture[] = [
   },
   {
     slug: "epoxy-flooring",
+    image: "/images/stock-epoxy.jpg",
     name: "Epoxy Flooring",
     shortName: "Epoxy",
     category: "Epoxy Flooring",

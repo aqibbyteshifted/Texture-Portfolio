@@ -39,7 +39,7 @@ import { msg } from "@/i18n/config";
 const nextSteps = [
   { n: 1, title: msg("Immediate Call"), tag: msg("< 2 Hours Response"), text: msg("Our lead site planner calls to review architectural facade blueprints, wall substrate conditions, and confirm parking/gate access.") },
   { n: 2, title: msg("Site Inspection"), tag: msg("Physical Mockups"), text: msg("Site engineer brings calibrated laser meters, performs wall moisture checks, and holds 1x1 ft sample boards directly against your facade.") },
-  { n: 3, title: msg("Itemized Quote"), tag: msg("Fixed Price Guarantees"), text: msg("Receive a comprehensive, per-square-foot proposal covering materials, specialized labor, weather-proof basecoats, and 3-year warranty.") },
+  { n: 3, title: msg("Itemized Quote"), tag: msg("Fixed Price Guarantees"), text: msg("Receive a comprehensive, per-square-foot proposal covering materials, specialized labor, weather-proof basecoats, and your written warranty.") },
 ] as const;
 
 export function ConfirmationView() {
@@ -267,7 +267,7 @@ export function ConfirmationView() {
               <div className="p-5 text-sm text-ink-soft">
                 <div className="flex justify-between text-xs"><span>{t("Contractor: Zain & Co Group")}</span><span>{t("Completed: Jan 2025")}</span></div>
                 <p className="mt-3 leading-relaxed">{t("Your site will receive the same architectural grade binders, anti-fungal silicon primer, and UV-stable natural aggregates.")}</p>
-                <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-brand-600"><ShieldCheck aria-hidden="true" className="size-4" /> {t("3-Year Written Warranty Backed")}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-brand-600"><ShieldCheck aria-hidden="true" className="size-4" /> {t("Written Warranty Backed")}</p>
               </div>
             </section>
 

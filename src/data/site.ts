@@ -6,9 +6,9 @@ export const site = {
   description:
     "Premier architectural surface finishing contractor serving Lahore, Islamabad, Rawalpindi and Karachi: rockwall, travertine, stucco, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades with a written warranty.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.zainandco.pk",
-  phone: "+92 300 8472190",
-  phoneRaw: "923008472190",
-  email: "info@zainandco.pk",
+  phone: "+92 309 4977021",
+  phoneRaw: "923094977021",
+  email: "zainandco123@gmail.com",
   hours: "Mon-Sat 9:00 AM - 7:00 PM",
   address: "Plot 18-C, Commercial Broadway, DHA Phase 5, Lahore, Pakistan",
   addressShort: "Main Boulevard, Phase 6 DHA, Lahore, Punjab, Pakistan",
@@ -47,7 +47,7 @@ export const site = {
     { value: "500+", label: "Walls Finished", icon: "badge" },
     { value: "10+ Yrs", label: "Master Craft", icon: "award" },
     { value: "Free", label: "Site Visit Lahore", icon: "pin" },
-    { value: "3-Year", label: "Warranty Invoiced", icon: "shield" },
+    { value: "3–15 Yr", label: "Written Warranty", icon: "shield" },
   ],
 } as const;
 
@@ -118,24 +118,12 @@ export const processSteps = [
     title: "Texture Craft & Handover",
     description:
       "Our karigars execute primer preparation, mesh reinforcement, aggregate texturing, hydro-sealing, and site cleanup followed by warranty certificate issuance.",
-    meta: "3-Year Written Warranty",
+    meta: "Written Warranty Included",
     icon: "hammer",
   },
 ] as const;
 
 export const whyUs = [
-  {
-    icon: "ruler",
-    title: "Free Laser Measurement",
-    description:
-      "Our field supervisor arrives at your DHA, Bahria, or Gulberg site within 24 hours with precision digital laser equipment to give an exact sq ft reading.",
-  },
-  {
-    icon: "hammer",
-    title: "Skilled Karigar Masters",
-    description:
-      "Hand-troweled finishing performed strictly by seasoned craftsmen with 10+ years of masonry experience. No raw day-laborers on your finished walls.",
-  },
   {
     icon: "droplets",
     title: "Imported UV & Anti-Fungal Polymers",
@@ -147,12 +135,6 @@ export const whyUs = [
     title: "Guaranteed On-Time Handover",
     description:
       "Strict project milestone timelines backed by daily site supervisor updates via WhatsApp photos, ensuring adherence to your move-in schedule.",
-  },
-  {
-    icon: "shield",
-    title: "3-Year Written Warranty",
-    description:
-      "Every project receives an official stamped warranty card covering peeling, debonding, or cracking with complimentary annual touch-up audits.",
   },
   {
     icon: "receipt",

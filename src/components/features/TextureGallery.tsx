@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Search, ShieldCheck, Sparkles } from "lucide-react";
 import { TextureImage } from "@/components/ui/TextureImage";
+import { licenceUrls, stockPhotos } from "@/data/stockPhotos";
 import { useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 
@@ -21,6 +22,7 @@ export function TextureGallery({ title, badge, highlight, swatch, main, images }
   const t = useT();
   const all = [{ src: main, label: "Macro Detail" }, ...images];
   const [active, setActive] = useState(0);
+  const stock = stockPhotos[all[active].src ?? ""];
 
   return (
     <div>
@@ -48,6 +50,21 @@ export function TextureGallery({ title, badge, highlight, swatch, main, images }
           </span>
         </span>
       </div>
+
+      {stock && (
+        <p className="mt-2 text-xs text-ink-muted">
+          {t("Illustrative image, not a Zain & Co project.")}{" "}
+          <bdi>
+            <a href={stock.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+              {stock.title}
+            </a>
+            {stock.creator && ` · ${stock.creator}`} ·{" "}
+            <a href={licenceUrls[stock.licence]} target="_blank" rel="noopener noreferrer license" className="underline hover:text-ink">
+              {stock.licence}
+            </a>
+          </bdi>
+        </p>
+      )}
 
       {all.length > 1 && (
         <ul className="mt-3 grid grid-cols-4 gap-3" aria-label={t("Gallery thumbnails")}>

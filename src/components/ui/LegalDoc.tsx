@@ -53,7 +53,7 @@ export async function LegalDoc({ title, intro, sections, inject }: Props) {
               {s.list && (
                 <ul className="mt-3 grid list-disc gap-2 ps-5 text-[15px] leading-relaxed text-ink-soft marker:text-brand-500">
                   {s.list.map((li) => (
-                    <li key={li}>
+                    <li key={li} className="break-words [overflow-wrap:anywhere]">
                       <bdi>{li}</bdi>
                     </li>
                   ))}

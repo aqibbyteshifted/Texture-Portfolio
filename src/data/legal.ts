@@ -1,5 +1,6 @@
 import { paymentRule } from "@/data/policy";
 import { site } from "@/data/site";
+import { stockPhotos } from "@/data/stockPhotos";
 
 /**
  * Original wording for the Terms & Conditions and Privacy Policy pages (English only).
@@ -118,22 +119,30 @@ export const termsSections: LegalSection[] = [
     ],
   },
   {
+    id: "image-credits",
+    title: "12. Image credits",
+    body: ["Photos marked as illustrative are licence-free images, resized for this website. They are not Zain & Co projects."],
+    list: Object.values(stockPhotos).map(
+      (p) => `${p.finish}: "${p.title}"${p.creator ? ` by ${p.creator}` : ""}, ${p.licence}. ${p.source}`,
+    ),
+  },
+  {
     id: "liability",
-    title: "12. Limits of liability",
+    title: "13. Limits of liability",
     body: [
       "We take care on every project, and the warranty above is the main remedy for defective work. To the extent the law allows, we are not liable for indirect or consequential loss, and our total liability for a project is limited to the amount you paid us for that project. Nothing here limits liability that cannot lawfully be limited.",
     ],
   },
   {
     id: "disputes",
-    title: "13. Disputes and governing law",
+    title: "14. Disputes and governing law",
     body: [
       "If something goes wrong, please talk to us first; most issues are solved on a site visit. If we cannot agree, the parties will try mediation before going to court. These terms are governed by the laws of Pakistan and the courts of Lahore have jurisdiction.",
     ],
   },
   {
     id: "changes-terms",
-    title: "14. Changes to these terms",
+    title: "15. Changes to these terms",
     body: [
       "We may update these terms. The date at the top of this page shows the latest version. Projects already confirmed stay under the terms that applied when you confirmed them.",
     ],

@@ -3,10 +3,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextureCatalog } from "@/components/features/TextureCatalog";
 import { Button } from "@/components/ui/Button";
-import { WhatsAppIcon } from "@/components/ui/icons";
 import { textures } from "@/data/textures";
 import { getI18n } from "@/i18n/server";
-import { waMessages, whatsappLink } from "@/lib/whatsapp";
 
 export async function TextureShowcase() {
   const { t } = await getI18n();
@@ -20,9 +18,6 @@ export async function TextureShowcase() {
           <div className="flex flex-wrap gap-2 self-start sm:self-auto">
             <Button href="/compare" variant="secondary">
               <Columns3 aria-hidden="true" className="size-4" /> {t("Compare finishes")}
-            </Button>
-            <Button href={whatsappLink(waMessages.consult)} variant="whatsapp">
-              <WhatsAppIcon className="size-4" /> {t("Consult an expert")}
             </Button>
           </div>
         }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Clock, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Clock, Menu, Phone, X } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/Button";
@@ -68,9 +68,6 @@ export function Header() {
             <span>{t("Premier Architectural Contractors • Lahore, Islamabad, Rawalpindi & Karachi")}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck aria-hidden="true" className="size-3.5 text-gold-500" /> {t("PEC Compliant • DHA Registered")}
-            </span>
             <LanguageToggle tone="dark" />
           </div>
         </div>

@@ -74,7 +74,6 @@ for (const list of [pr.projects, pr.homeProjects]) {
   each(list, ["title", "description", "type", "scope", "badge", "sector"], "data/projects.ts");
 }
 
-each((await load(path.join(src, "data/gallery.ts"))).galleryItems, ["title", "category"], "data/gallery.ts");
 const cr = await load(path.join(src, "data/credentials.ts"));
 each(cr.credentials, ["title", "detail", "description"], "data/credentials.ts");
 cr.warrantyCoverage.forEach((v) => add(v, "data/credentials.ts"));

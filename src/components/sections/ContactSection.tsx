@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Mail, MapPinned, Navigation, Phone } from "lucide-react";
+import { CircleCheck, Mail, MapPinned, Navigation, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { whatsappLink } from "@/lib/whatsapp";
 import { OpenStatus } from "@/components/ui/OpenStatus";
@@ -8,15 +7,10 @@ import { site } from "@/data/site";
 import { getI18n } from "@/i18n/server";
 import { msg } from "@/i18n/config";
 
-const crews = [
-  msg("DHA Phase 1-9 & Prism"),
-  msg("Bahria Town"),
-  msg("Gulberg MM Alam"),
-  msg("Model Town"),
-  msg("Lake City"),
-  msg("Johar Town"),
-  msg("WAPDA Town"),
-  msg("Valencia"),
+const perks = [
+  msg("Free site visit with real 1×1 ft sample boards"),
+  msg("Exact measurement and moisture check of your walls"),
+  msg("Itemized quotation with no obligation to proceed"),
 ];
 
 export async function ContactSection() {
@@ -25,7 +19,7 @@ export async function ContactSection() {
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapQuery)}`;
 
   return (
-    <section id="contact" className="container-page pb-16 sm:pb-24">
+    <section id="contact" className="container-page py-16 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Direct Operations")}</p>
@@ -58,35 +52,21 @@ export async function ContactSection() {
               </div>
             </li>
           </ul>
-          <div className="mt-8">
-            <p className="text-xs font-semibold tracking-wider text-ink-muted uppercase">{t("Active Daily Crews In:")}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {crews.map((c) => (
-                <li key={c}>
-                  <Link href="/areas" className="block rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-soft hover:border-brand-300 hover:text-brand-600">{t(c)}</Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-xs font-semibold tracking-wider text-ink-muted uppercase">{t("We also work in")}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {["islamabad", "rawalpindi", "karachi"].map((c) => (
-                <li key={c}>
-                  <Link href={`/areas#${c}`} className="block rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-soft hover:border-brand-300 hover:text-brand-600">{t(c === "islamabad" ? "Islamabad" : c === "rawalpindi" ? "Rawalpindi" : "Karachi")}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="rounded-2xl border border-line bg-surface p-5 shadow-lift sm:p-8">
-          <h3 className="text-xl font-bold">{t("Talk to a Project Manager")}</h3>
+          <h3 className="text-xl font-bold">{t("Book Your Free Site Consultation")}</h3>
           <p className="mt-1 mb-6 text-sm text-ink-soft">{t("The fastest way to reach us is a call or a WhatsApp message. For a priced estimate use the free quote request.")}</p>
+          <ul className="mb-6 grid gap-2.5">
+            {perks.map((p) => (
+              <li key={p} className="flex gap-2.5 text-sm">
+                <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-brand-500" /> {t(p)}
+              </li>
+            ))}
+          </ul>
           <div className="grid gap-3">
             <Button href={whatsappLink("Salam Zain & Co, I would like to talk about a wall-texture project in Lahore.")} variant="whatsapp" size="lg">
               <WhatsAppIcon className="size-5" /> {t("Chat on WhatsApp")}
-            </Button>
-            <Button href={`tel:${site.phone.replace(/s/g, "")}`} variant="secondary" size="lg">
-              <Phone aria-hidden="true" className="size-4" /> <span className="ltr-run">{site.phone}</span>
             </Button>
             <Button href="/quote" size="lg">{t("Request a Free Quote")}</Button>
           </div>
@@ -95,11 +75,7 @@ export async function ContactSection() {
 
       <div className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div>
-            <h3 className="text-lg font-bold">{t("Find Our Studio")}</h3>
-            <p className="mt-0.5 text-sm text-ink-soft"><bdi>{site.mapQuery}</bdi></p>
-            <OpenStatus className="mt-2" />
-          </div>
+          <h3 className="text-lg font-bold">{t("Find Our Studio")}</h3>
           <Button href={directions} variant="secondary">
             <Navigation aria-hidden="true" className="size-4" /> {t("Get Directions")}
           </Button>

@@ -11,8 +11,8 @@ import { getI18n } from "@/i18n/server";
 import { msg } from "@/i18n/config";
 
 export const metadata: Metadata = {
-  title: "3-Year Warranty, Claims & Care Guide",
-  description: "What the Zain & Co 3-year written warranty covers, how to make a claim, and how to care for each finish.",
+  title: "Written Warranty, Claims & Care Guide",
+  description: "What the Zain & Co written warranty (3 to 15 years by finish) covers, how to make a claim, and how to care for each finish.",
   alternates: { canonical: "/warranty" },
 };
 
@@ -33,7 +33,7 @@ export default async function WarrantyPage() {
           <SectionHeading
             as="h1"
             eyebrow={t("Credentials & Warranty")}
-            title={t("Our 3-Year Written Warranty")}
+            title={t("Our 3 to 15 Year Written Warranty")}
             description={t("Every project comes with a stamped warranty card. Here is what it covers and how to claim.")}
           />
           <ul className="mt-6 grid gap-2.5">

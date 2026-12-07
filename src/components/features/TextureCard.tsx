@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import { Rate } from "@/components/ui/Rate";
 import { TextureImage } from "@/components/ui/TextureImage";
+import { stockPhotos } from "@/data/stockPhotos";
 import { useT } from "@/i18n/client";
 import type { Texture } from "@/types";
 
@@ -22,6 +23,11 @@ export function TextureCard({ texture, priority = false }: { texture: Texture; p
           className="transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        {texture.image && texture.image in stockPhotos && (
+          <span className="absolute start-3 bottom-3 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white">
+            {t("Illustrative image")}
+          </span>
+        )}
         <span className="absolute start-3 top-3 rounded-md bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-ink shadow-sm">
           {t(texture.category)} • {zones}
         </span>

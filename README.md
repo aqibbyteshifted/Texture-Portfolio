@@ -28,7 +28,6 @@ Copy `.env.example` to `.env.local`. The important ones:
 ## Pages and features
 
 * `/areas`, `/areas/[slug]`: one SEO page per locality in Lahore, Islamabad, Rawalpindi and Karachi, built from `data/areas.ts` plus your projects and reviews. City details (typical homes, climate, preset house layouts, whether the free survey is confirmed) are in `data/cities.ts`; the quote/calculator location list and each city's logistics surcharge are `locationOptions` in `data/site.ts`. The Islamabad, Rawalpindi and Karachi surcharges (8%, 8%, 12%) are placeholders. Those cities have no projects or reviews yet: add real ones to `data/projects.ts` / `data/content.ts`.
-* `GallerySection` (photo + video lightbox from `data/gallery.ts`) is no longer on the home page because it duplicated the project cards; re-add it to any page if you start shooting videos.
 * `/projects`, `/projects/[slug]`: case-study page for every project in `data/projects.ts`.
 * `/blog`, `/blog/[slug]`: guides written as data in `data/blog.ts` (Article JSON-LD, sitemap).
 * `/visualizer`: colour & texture visualizer. Pick a sample room or upload a photo, tap a wall, try finishes and shades. Runs fully in the browser (photos are never uploaded). Edge-aware wall selection, add/remove/undo/redo, download PNG, keyboard support.
@@ -38,8 +37,8 @@ Copy `.env.example` to `.env.local`. The important ones:
 * `/warranty`: coverage, claim form (stored like any lead, `type: "claim"`) and a care guide per finish.
 * Calculator extras: measure several walls and total them, and download a branded PDF estimate (jsPDF, English only).
 * Announcement bar (`site.announcement`), referral capture (`?referral=CODE` is stored for 30 days and attached to every enquiry).
-* `/` landing page: hero estimator, texture catalog, cost calculator, credentials + warranty card, before/after slider,
-  before/after + project case-study cards, team, process, free-visit call-to-action, reviews (Google + video), FAQ, contact + map. The only lead forms are the quote wizard and the warranty claim form; everything else sends people to those, WhatsApp or the phone.
+* `/` landing page: hero estimator, texture catalog, cost calculator, credentials + warranty card, before/after slider
+  + project case-study cards, team, process, reviews (Google + video), FAQ, and one contact block (free-visit points, WhatsApp, call, quote, map). The only lead forms are the quote wizard and the warranty claim form; everything else sends people to those, WhatsApp or the phone.
 * `/textures`, `/textures/[slug]`: 10 finishes, each with specs, performance, use areas, **shade picker**, area calculator.
 * `/compare`: side-by-side comparison of up to 3 finishes (shareable URL).
 * `/quote` → `/quote/confirmation`: 3-step quote wizard (prefilled from calculators and shade picker).
@@ -70,7 +69,6 @@ public/images/         local copies of every image
 * **Finishes, rates, specs**: `src/data/textures.ts`. Adding an entry creates its page, catalog card, calculator option,
   compare column, quote option and sitemap entry automatically. Photos: put a file in `public/images/` and set `image`.
 * **Shades**: `src/data/shades.ts` (name, hex, code per finish). The code travels with the quote request.
-* **Gallery photos/videos**: `src/data/gallery.ts` (the file header shows how to add a YouTube or mp4 video).
 * **Video testimonials**: add `video: { youtubeId: "..." }` (or `file`) to a testimonial in `src/data/content.ts`.
 * **Certificates**: add `document: "/images/<scan>.jpg"` to a credential in `src/data/credentials.ts`.
 * **Team**: `src/data/team.ts` (empty the array to hide the section).
@@ -94,6 +92,7 @@ Slot booking with real availability, photo upload to your server, a leads dashbo
 * Rates, specs, performance figures for Wash Terrazzo, Nugdi, Velvet Paint, Limewash, Epoxy Flooring.
 * Shade palettes and codes (`shades.ts`), team members, Google rating/count, map address.
 * Guides, area text and care tips are general drafts: review them and add Zain & Co's own specifics (they are indexed by Google).
+* Seven finishes use licence-free stand-in photos (`public/images/stock-*.jpg`, listed with licences in `src/data/stockPhotos.ts`), labelled "Illustrative image". Replace them with your own.
 * Photos from the Stitch designs are AI-generated images with unclear usage rights. Replace them with your own project photos before launch.
 * Photos are low resolution (512px) copies from the Stitch designs; replace with real project photos.
 * Warranty is stated as 3 years everywhere (the Stitch confirmation screen said 5; the home page said 3).

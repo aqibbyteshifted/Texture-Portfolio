@@ -35,11 +35,16 @@
   --shadow-modal: 0 20px 30px -6px rgba(17, 17, 17, 0.12), 0 8px 12px -4px rgba(17, 17, 17, 0.06);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
   @keyframes pulse-ring {
     0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }

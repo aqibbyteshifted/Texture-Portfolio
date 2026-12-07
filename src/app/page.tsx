@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { MockupMarquee } from "@/components/sections/MockupMarquee";
 import { TextureShowcase } from "@/components/sections/TextureShowcase";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
 import { HelpTools } from "@/components/sections/HelpTools";
@@ -9,16 +10,15 @@ import { CredentialsSection } from "@/components/sections/CredentialsSection";
 import { Transformation } from "@/components/sections/Transformation";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
-import { ConsultationSection } from "@/components/sections/ConsultationSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <MockupMarquee />
       <TextureShowcase />
       <CalculatorSection />
       <VisualizerPromo />
@@ -28,11 +28,9 @@ export default function HomePage() {
       <Transformation />
       <TeamSection />
       <ProcessSection />
-      <ConsultationSection />
       <ReviewsSection />
       <FaqSection />
       <BlogSection />
-      <CtaBand />
       <ContactSection />
     </>
   );

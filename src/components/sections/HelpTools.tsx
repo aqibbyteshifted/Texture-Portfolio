@@ -14,6 +14,9 @@ export const helpTools: { href: string; icon: LucideIcon; title: string; text: s
   { href: "/warranty#claim", icon: ClipboardCheck, title: msg("Warranty Claim"), text: msg("Report a problem and get a claim reference number.") },
 ];
 
+/** Already linked from the calculator section and the footer, so the home page does not repeat them. */
+const notOnHome = ["/house-estimator", "/warranty#claim"];
+
 /** Grid of customer help tools. `heading` switches the h2 to an h1 on the /help page. */
 export async function HelpTools({ asPage = false }: { asPage?: boolean }) {
   const { t } = await getI18n();
@@ -27,7 +30,7 @@ export async function HelpTools({ asPage = false }: { asPage?: boolean }) {
         description={t("Free tools that answer the questions customers ask us most, in a couple of minutes.")}
       />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {helpTools.map((x) => (
+        {helpTools.filter((x) => asPage || !notOnHome.includes(x.href)).map((x) => (
           <li key={x.href}>
             <Link href={x.href} className="group flex h-full gap-4 rounded-card border border-line bg-surface p-5 shadow-card transition-shadow hover:shadow-lift">
               <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-500 transition-colors group-hover:bg-brand-500 group-hover:text-white">
