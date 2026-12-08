@@ -12,7 +12,7 @@ import { getShades } from "@/data/shades";
 import { getTexture, textures } from "@/data/textures";
 import { useT } from "@/i18n/client";
 import { formatNumber, formatPKR } from "@/lib/format";
-import { effectiveRate, hasRange, maxRate, warrantyOf } from "@/lib/rates";
+import { effectiveRate, hasRange, maxRate, warrantyOf, warrantyPeriod } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
 import { waMessages, whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
@@ -69,6 +69,7 @@ export function CompareTool() {
     { label: t("Suited to"), render: (x) => zoneLabel(x) },
     { label: t("Best for"), render: (x) => x.specs.zone },
     { label: t("Coating thickness"), render: (x) => x.specs.thickness },
+    { label: t("Key Properties"), render: (x) => x.properties.map((p) => t(p)).join(" • ") },
     { label: t("Feel & finish"), render: (x) => x.specs.tactility },
     { label: t("Curing"), render: (x) => x.specs.curing },
     {
@@ -88,7 +89,7 @@ export function CompareTool() {
       label: t("Written warranty"),
       render: (x) => (
         <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
-          <Check aria-hidden="true" className="size-4" /> {t("{n} years", { n: warrantyOf(x) })}
+          <Check aria-hidden="true" className="size-4" /> {warrantyPeriod(t, warrantyOf(x))}
         </span>
       ),
     },

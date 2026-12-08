@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { clip } from "@/lib/clip";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Calculator, CircleCheck, Columns3, House, Layers, Mountain } from "lucide-react";
+import { ArrowRight, Calculator, CircleCheck, Columns3, House, Layers, Mountain, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
@@ -20,7 +20,7 @@ import { getShades } from "@/data/shades";
 import { getTexture, textures } from "@/data/textures";
 import { site } from "@/data/site";
 import { getI18n } from "@/i18n/server";
-import { effectiveRate, hasOffer, hasRange, rateText, warrantyOf } from "@/lib/rates";
+import { effectiveRate, hasOffer, hasRange, rateText, warrantyOf, warrantyTitle } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
 import { formatNumber } from "@/lib/format";
 import { waMessages, whatsappLink } from "@/lib/whatsapp";
@@ -105,7 +105,7 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
                 <span aria-hidden="true">•</span>
               </>
             )}
-            <span>{t("{n}-Year Written Warranty", { n: warrantyOf(texture) })}</span>
+            <span>{warrantyTitle(t, warrantyOf(texture))}</span>
           </div>
 
           <div className="mt-6 rounded-xl border border-line bg-surface p-5 shadow-card">
@@ -134,6 +134,18 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
               </li>
             ))}
           </ul>
+
+          <h2 className="mt-6 text-[11px] font-bold tracking-wider text-ink-muted uppercase">{t("Key Properties")}</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {texture.properties.map((p) => (
+              <li key={p} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold">
+                <ShieldCheck aria-hidden="true" className="size-3.5 text-brand-500" /> {t(p)}
+              </li>
+            ))}
+          </ul>
+          {texture.properties.includes("Water-Resistant") && (
+            <p className="mt-2 text-xs text-ink-muted">{t("Water-resistant means the sealed surface sheds rain. It does not cure seepage or damp coming from inside the wall, which must be treated first.")}</p>
+          )}
 
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
             {specRows.map(([k, v]) => (

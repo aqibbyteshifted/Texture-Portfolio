@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BadgeCheck, ClipboardCheck, Hammer, Send } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CareGuide } from "@/components/features/CareGuide";
@@ -7,12 +8,13 @@ import { WarrantyCard } from "@/components/features/WarrantyCard";
 import { careTips } from "@/data/care";
 import { warrantyCoverage } from "@/data/credentials";
 import { textures } from "@/data/textures";
+import { warrantyOf, warrantyPeriod } from "@/lib/rates";
 import { getI18n } from "@/i18n/server";
 import { msg } from "@/i18n/config";
 
 export const metadata: Metadata = {
   title: "Written Warranty, Claims & Care Guide",
-  description: "What the Zain & Co written warranty (3 to 15 years by finish) covers, how to make a claim, and how to care for each finish.",
+  description: "Zain & Co written warranty for every finish, from Sand Texture to lifetime cover: what it includes, how to claim and how to care for walls.",
   alternates: { canonical: "/warranty" },
 };
 
@@ -33,7 +35,7 @@ export default async function WarrantyPage() {
           <SectionHeading
             as="h1"
             eyebrow={t("Credentials & Warranty")}
-            title={t("Our 3 to 15 Year Written Warranty")}
+            title={t("Our Written Warranty")}
             description={t("Every project comes with a stamped warranty card. Here is what it covers and how to claim.")}
           />
           <ul className="mt-6 grid gap-2.5">
@@ -46,6 +48,22 @@ export default async function WarrantyPage() {
           <p className="mt-5 text-sm text-ink-muted">{t("The full terms are printed on your warranty card. Ask your site engineer if anything is unclear.")}</p>
         </div>
         <WarrantyCard />
+      </section>
+
+      <section id="periods" className="container-page pb-16">
+        <h2 className="text-2xl font-extrabold">{t("Warranty period for each finish")}</h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[...textures]
+            .sort((a, b) => (warrantyOf(a) === warrantyOf(b) ? 0 : warrantyOf(a) > warrantyOf(b) ? -1 : 1))
+            .map((x) => (
+              <li key={x.slug}>
+                <Link href={`/textures/${x.slug}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 shadow-card hover:bg-sunken">
+                  <span className="font-semibold">{t(x.name)}</span>
+                  <span className="shrink-0 font-bold text-brand-600">{warrantyPeriod(t, warrantyOf(x))}</span>
+                </Link>
+              </li>
+            ))}
+        </ul>
       </section>
 
       <section className="border-y border-line bg-sunken/60 py-16 sm:py-20">

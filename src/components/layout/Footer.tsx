@@ -97,7 +97,7 @@ export async function Footer() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-5 pb-24 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between lg:pb-5">
           <p>
-            © {new Date().getFullYear()} {site.group}. {t("All rights reserved.")}
+            © {new Date().getFullYear()} {site.group}. {t("All rights reserved.")} {t("CEO & Owner")}: <bdi>{t(site.ceo)}</bdi>
           </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             {site.pec && (

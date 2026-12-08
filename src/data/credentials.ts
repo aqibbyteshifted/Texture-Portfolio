@@ -29,7 +29,7 @@ const all: Credential[] = [
   {
     id: "warranty",
     icon: "award",
-    title: "3 to 15 Year Written Warranty",
+    title: "Written Warranty up to Lifetime",
     detail: "Stamped warranty card on every project",
     description: "Covers flaking, debonding, hollow spots and UV colour fading, with a 48-hour repair response.",
   },

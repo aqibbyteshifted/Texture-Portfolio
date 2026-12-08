@@ -19,7 +19,7 @@ import {
   type AreaUnit,
 } from "@/lib/pricing";
 import { formatNumber, formatPKR } from "@/lib/format";
-import { rateText, warrantyOf } from "@/lib/rates";
+import { rateText, warrantyOf, warrantyTitle } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
 import { waMessages, whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
@@ -319,7 +319,7 @@ export function CostCalculator() {
         <div className="mt-auto flex gap-3 pt-6 text-xs text-white/70">
           <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-gold-500" />
           <p>
-            <strong className="block text-sm text-white">{t("{n}-Year Written Warranty", { n: warrantyOf(texture) })}</strong>
+            <strong className="block text-sm text-white">{warrantyTitle(t, warrantyOf(texture))}</strong>
             {t("Covers against flaking, micro-cracking, and monsoon weather discoloration.")}
           </p>
         </div>

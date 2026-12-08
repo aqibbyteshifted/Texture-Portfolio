@@ -66,6 +66,8 @@ export interface Texture {
   /** Photos of our sample boards */
   samples?: string[];
   useAreasIntro: string;
+  /** Short labels such as "Water-Resistant". Only list what the finish really does: it is covered by your warranty talk. */
+  properties: string[];
   specs: { zone: string; thickness: string; tactility: string; curing: string };
   rating: number;
   villas: number;

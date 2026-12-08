@@ -87,6 +87,7 @@ const jsonLd = {
     opens: "09:00",
     closes: "19:00",
   },
+  employee: { "@type": "Person", name: site.ceo, jobTitle: "CEO & Owner" },
   areaServed: ["Islamabad", "Rawalpindi", "Lahore", "Karachi", "Faisalabad", "Multan"],
 };
 

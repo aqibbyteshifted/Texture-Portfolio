@@ -9,7 +9,7 @@ import { looks, looksBySlug, type Zone } from "@/data/guides";
 import { textures } from "@/data/textures";
 import { useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
-import { effectiveRate, hasOffer, rateText, warrantyOf } from "@/lib/rates";
+import { effectiveRate, hasOffer, rateText, warrantyOf, warrantyTitle } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -135,7 +135,7 @@ export function FinishFinder() {
                 <span className="block text-[11px] font-normal text-ink-muted">/ {t("sq ft")}{hasOffer(x) ? ` • ${t("Offer")}` : ""}</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-ink-soft">{t(x.summary)} · {t("{n}-Year Written Warranty", { n: warrantyOf(x) })}</p>
+            <p className="mt-2 text-sm text-ink-soft">{t(x.summary)} · {warrantyTitle(t, warrantyOf(x))}</p>
             {reasons.length > 0 && (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {reasons.map((r) => (

@@ -12,7 +12,7 @@ import { useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { formatNumber, formatPKR } from "@/lib/format";
 import { ADDON_PRICES, MAX_AREA_SQFT, RANGE_HIGH, RANGE_LOW, UNIT_TO_SQFT } from "@/lib/pricing";
-import { effectiveRate, hasOffer, maxRate, rateText, warrantyOf } from "@/lib/rates";
+import { effectiveRate, hasOffer, maxRate, rateText, warrantyOf, warrantyPeriod } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -423,7 +423,7 @@ export function HouseEstimator() {
           </table>
 
           <p className="mt-4 text-[11px] leading-snug text-white/50">
-            {t("Indicative estimate from your own measurements. The final price is confirmed after our free site survey. Written warranty: {n} years on the shortest-warranty finish chosen.", { n: minWarranty })}
+            {t("Indicative estimate from your own measurements. The final price is confirmed after our free site survey. Written warranty on the shortest-warranty finish chosen: {period}.", { period: warrantyPeriod(t, minWarranty) })}
           </p>
 
           <div className="no-print mt-5 grid gap-3">

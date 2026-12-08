@@ -1,6 +1,8 @@
 import { BadgeCheck, Landmark } from "lucide-react";
 import { warrantyCoverage } from "@/data/credentials";
+import { getTexture } from "@/data/textures";
 import { getI18n } from "@/i18n/server";
+import { warrantyOf, warrantyPeriod } from "@/lib/rates";
 
 /** Illustrative preview of the stamped warranty card every client receives. */
 export async function WarrantyCard() {
@@ -33,7 +35,7 @@ export async function WarrantyCard() {
 
         <div className="relative mt-5 text-center">
           <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-600 uppercase">{t("Certificate of Warranty")}</p>
-          <p className="font-display mt-1 text-4xl font-extrabold text-ink">{t("3 Years")}</p>
+          <p className="font-display mt-1 text-4xl font-extrabold text-ink">{warrantyPeriod(t, warrantyOf(getTexture("italian-travertine")!))}</p>
         </div>
 
         <dl className="relative mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">

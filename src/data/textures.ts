@@ -1,4 +1,4 @@
-import { effectiveRate, maxRate } from "@/lib/rates";
+import { effectiveRate, LIFETIME, maxRate } from "@/lib/rates";
 import type { Texture } from "@/types";
 
 /**
@@ -18,10 +18,10 @@ export const textures: Texture[] = [
     category: "Rockwall",
     system: "plaster",
     zones: ["exterior"],
+    warrantyYears: 12,
     rate: 70,
-    warrantyYears: 15,
     coveragePerBag: 34,
-    badge: "15-Year Warranty",
+    badge: "12-Year Warranty",
     feature: "Weatherproof Shield",
     blurb:
       "Rugged stone aggregate texture built for boundary walls, porch columns, and durable exterior elevations that withstand direct rain.",
@@ -45,6 +45,7 @@ export const textures: Texture[] = [
       "/images/work/rockwall-sample-1.jpg",
       "/images/work/rockwall-sample-2.jpg",
     ],
+    properties: ["Water-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant", "Anti-Fungal", "Impact-Resistant"],
     specs: {
       zone: "Exterior Boundary & Elevation",
       thickness: "3.0 mm – 4.0 mm",
@@ -77,6 +78,7 @@ export const textures: Texture[] = [
     category: "Stucco",
     system: "plaster",
     zones: ["interior", "exterior"],
+    warrantyYears: 15,
     rate: 100,
     coveragePerBag: 42,
     badge: "Many Shades",
@@ -101,6 +103,7 @@ export const textures: Texture[] = [
       "/images/work/stucco-sample-1.jpg",
       "/images/work/stucco-sample-2.jpg",
     ],
+    properties: ["Water-Resistant", "Dust-Resistant", "UV & Fade Resistant", "Easy to Clean", "Anti-Fungal"],
     specs: {
       zone: "Interior & Exterior Walls",
       thickness: "1.0 mm – 2.0 mm",
@@ -152,6 +155,7 @@ export const textures: Texture[] = [
       { src: "/images/proj-johar-villa.jpg", label: "Villa Elevation" },
       { src: "/images/rw-bahria-wall.jpg", label: "Boundary Wall" },
     ],
+    properties: ["Water-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant", "Hairline Crack Resistant"],
     specs: {
       zone: "Exterior Walls & Gates",
       thickness: "2.0 mm – 3.0 mm",
@@ -184,6 +188,7 @@ export const textures: Texture[] = [
     category: "Wash Terrazzo",
     system: "plaster",
     zones: ["exterior", "interior"],
+    warrantyYears: LIFETIME,
     rate: 350,
     coveragePerBag: 30,
     badge: "Stone Chip Finish",
@@ -204,6 +209,7 @@ export const textures: Texture[] = [
       { src: "/images/ref-terrazzo-3.jpg", label: "Interior Wall" },
     ],
     closeup: "/images/ref-terrazzo-2.jpg",
+    properties: ["Water-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant", "Impact-Resistant"],
     specs: {
       zone: "Columns, Steps, Planters & Feature Walls",
       thickness: "8 mm – 12 mm",
@@ -235,6 +241,7 @@ export const textures: Texture[] = [
     category: "Travertine",
     system: "plaster",
     zones: ["interior", "exterior"],
+    warrantyYears: 22,
     rate: 200,
     coveragePerBag: 40,
     badge: "Luxury Choice",
@@ -268,6 +275,7 @@ export const textures: Texture[] = [
       "/images/work/travertine-sample-8.jpg",
       "/images/work/travertine-sample-9.jpg",
     ],
+    properties: ["Water-Resistant", "Dust-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant"],
     specs: {
       zone: "Interior Feature Walls & Facades",
       thickness: "2.0 mm – 3.0 mm",
@@ -300,6 +308,7 @@ export const textures: Texture[] = [
     category: "Nugdi",
     system: "plaster",
     zones: ["exterior", "interior"],
+    warrantyYears: 20,
     rate: 90,
     coveragePerBag: 38,
     badge: "Hand-Applied",
@@ -319,6 +328,7 @@ export const textures: Texture[] = [
       { src: "/images/ref-nugdi-2.jpg", label: "Close-up" },
     ],
     closeup: "/images/ref-nugdi-2.jpg",
+    properties: ["Water-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant", "Impact-Resistant"],
     specs: {
       zone: "Feature Walls, Gates & Accents",
       thickness: "3.0 mm – 5.0 mm",
@@ -351,6 +361,7 @@ export const textures: Texture[] = [
     category: "Nova Paint",
     system: "paint",
     zones: ["interior"],
+    warrantyYears: 15,
     rate: 200,
     offerRate: 170,
     coveragePerBag: 180,
@@ -372,6 +383,7 @@ export const textures: Texture[] = [
       { src: "/images/ref-nova-3.jpg", label: "Close-up" },
     ],
     closeup: "/images/ref-nova-1.jpg",
+    properties: ["Washable", "Dust-Resistant", "Easy to Clean"],
     specs: {
       zone: "Interior Bedrooms, Lounges & Feature Walls",
       thickness: "Thin film (2–3 coats)",
@@ -404,6 +416,7 @@ export const textures: Texture[] = [
     category: "Limewash",
     system: "paint",
     zones: ["interior", "exterior"],
+    warrantyYears: 20,
     rate: 200,
     offerRate: 180,
     coveragePerBag: 160,
@@ -426,6 +439,7 @@ export const textures: Texture[] = [
       { src: "/images/ref-limewash-4.jpg", label: "Arched Wall" },
     ],
     closeup: "/images/ref-limewash-3.jpg",
+    properties: ["Breathable", "Anti-Fungal", "UV & Fade Resistant"],
     specs: {
       zone: "Interior & Exterior Walls",
       thickness: "Thin mineral film (2–3 coats)",
@@ -457,6 +471,7 @@ export const textures: Texture[] = [
     category: "Microcement",
     system: "plaster",
     zones: ["interior"],
+    warrantyYears: 20,
     rate: 240,
     offerRate: 220,
     coveragePerBag: 38,
@@ -476,9 +491,10 @@ export const textures: Texture[] = [
     image: "/images/work/microcement-floor.jpg",
     gallery: [
     ],
+    properties: ["Water-Resistant", "Seamless & Joint-Free", "Stain-Resistant", "Easy to Clean"],
     specs: {
       zone: "Interior Accent & Wet Zones",
-      thickness: "1.5 mm – 2.5 mm",
+      thickness: "2.0 mm – 3.0 mm",
       tactility: "Velvety Smooth Microcement",
       curing: "48 Hours (Dry to Touch: 6h)",
     },
@@ -508,6 +524,7 @@ export const textures: Texture[] = [
     category: "Color Crete",
     system: "plaster",
     zones: ["interior", "exterior"],
+    warrantyYears: 25,
     rate: 240,
     offerRate: 220,
     coveragePerBag: 38,
@@ -527,6 +544,7 @@ export const textures: Texture[] = [
     gallery: [
       { src: "/images/work/colorcrete-building-2.jpg", label: "Multi-Storey Elevation" },
     ],
+    properties: ["Water-Resistant", "Dust-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant"],
     specs: {
       zone: "Interior & Exterior Walls",
       thickness: "1.5 mm – 3.0 mm",
@@ -559,6 +577,7 @@ export const textures: Texture[] = [
     category: "Fair Face",
     system: "plaster",
     zones: ["interior", "exterior"],
+    warrantyYears: 25,
     rate: 250,
     offerRate: 230,
     coveragePerBag: 36,
@@ -576,6 +595,7 @@ export const textures: Texture[] = [
       "Works on facades, feature walls and interiors.",
     ],
     gallery: [],
+    properties: ["Water-Resistant", "Dust-Resistant", "Stain-Resistant", "Heat & Weather Resistant"],
     specs: {
       zone: "Facades, Feature Walls & Interiors",
       thickness: "2.0 mm – 4.0 mm",
@@ -607,6 +627,7 @@ export const textures: Texture[] = [
     category: "Sand Texture",
     system: "plaster",
     zones: ["exterior"],
+    warrantyYears: 10,
     rate: 55,
     coveragePerBag: 45,
     badge: "Most Economical",
@@ -624,6 +645,7 @@ export const textures: Texture[] = [
     ],
     image: "/images/stock-sand.jpg",
     gallery: [],
+    properties: ["Water-Resistant", "UV & Fade Resistant", "Heat & Weather Resistant"],
     specs: {
       zone: "Exterior Walls & Setbacks",
       thickness: "1.5 mm – 2.5 mm",
@@ -656,6 +678,7 @@ export const textures: Texture[] = [
     category: "Epoxy Flooring",
     system: "floor",
     zones: ["interior"],
+    warrantyYears: LIFETIME,
     rate: 700,
     rateMax: 7000,
     coveragePerBag: 100,
@@ -676,6 +699,7 @@ export const textures: Texture[] = [
       { src: "/images/ref-epoxy-2.jpg", label: "Living Room" },
     ],
     closeup: "/images/ref-epoxy-1.jpg",
+    properties: ["Waterproof Surface", "Dust-Free", "Chemical-Resistant", "Stain-Resistant", "Seamless & Joint-Free", "Easy to Clean"],
     specs: {
       zone: "Floors: Garages, Showrooms & Interiors",
       thickness: "2.0 mm – 3.0 mm",

@@ -240,7 +240,7 @@ export function ConfirmationView() {
                 <span className="grid size-11 place-items-center rounded-lg bg-whatsapp text-white"><WhatsAppIcon className="size-6" /></span>
                 <div>
                   <h2 className="text-lg font-bold">{t("Instant Project Dispatch")}</h2>
-                  <p className="text-xs text-ink-muted">{t("Lead Engineer Akib is Online")}</p>
+                  <p className="text-xs text-ink-muted">{t("Our team replies on WhatsApp")}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-ink-soft">

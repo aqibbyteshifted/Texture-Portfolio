@@ -166,7 +166,7 @@ export async function downloadEstimatePdf({ textureName, rateLabel, warrantyYear
   const notes = [
     "This is an indicative estimate. The final price is confirmed after a free on-site laser survey and surface moisture check.",
     "Includes primer, mesh, base coats and skilled artisan labour as listed. Payment milestones: 50% mobilisation, 30% mid-project, 20% on satisfied handover.",
-    `Every project is covered by a ${warrantyYears}-year written warranty (flaking, debonding, hollow spots and UV colour fading).`,
+    `Every project is covered by a ${warrantyYears === Number.POSITIVE_INFINITY ? "lifetime" : `${warrantyYears}-year`} written warranty (flaking, debonding, hollow spots and UV colour fading).`,
     "Free 1x1 ft physical sample boards are brought to your site visit.",
     paymentRule.pdfNote,
   ];

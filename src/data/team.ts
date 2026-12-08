@@ -9,24 +9,23 @@ export interface TeamMember {
 }
 
 /**
- * PLACEHOLDER TEAM: only the names and roles already mentioned in the original designs and reviews
- * ("Lead Engineer Akib", "Zain and his team") are used. Replace with your real team, bios and photos.
- * Leave the array empty to hide the section.
+ * Aqib Akram is the owner and Rashid Akram the site engineer. The crew entry is general wording from the original
+ * design. Add portraits with the `photo` field. Leave the array empty to hide the section.
  */
 export const team: TeamMember[] = [
   {
-    id: "zain",
-    name: "Zain",
-    role: "Founder & Master Craftsman",
-    bio: "Oversees every project from first sample board to final handover and trains the in-house karigar crew.",
-    highlight: "10+ years of masonry & texture work",
+    id: "aqib",
+    name: "Aqib Akram",
+    role: "CEO & Owner",
+    bio: "Owns and leads Zain & Co, looking after client projects and the quality of every finish.",
+    highlight: "18+ years of experience",
   },
   {
-    id: "akib",
-    name: "Akib",
-    role: "Lead Site Engineer",
-    bio: "Runs the laser measurement, moisture checks and sample-board visits, and sends daily WhatsApp site updates.",
-    highlight: "Free site survey in Pindi, Islamabad & Lahore",
+    id: "rashid",
+    name: "Rashid Akram",
+    role: "Co-Founder & Site Engineer",
+    bio: "Handles site visits and measurements, and supervises the work on site.",
+    highlight: "18+ years of experience",
   },
   {
     id: "crew",

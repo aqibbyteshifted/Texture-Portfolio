@@ -2,6 +2,7 @@ import { msg } from "@/i18n/config";
 export const site = {
   name: "Zain & Co",
   group: "Zain & Co Group",
+  ceo: "Aqib Akram",
   tagline: "Architectural Finishes • Pakistan",
   description:
     "Rockwall, travertine, stucco and microcement wall textures in Islamabad, Rawalpindi, Lahore and Karachi. Written warranty. Get a free quote.",
@@ -45,9 +46,9 @@ export const site = {
   mapQuery: process.env.NEXT_PUBLIC_MAPS_QUERY ?? "Car Chowk, near High Court Bar, Rawalpindi, Pakistan",
   stats: [
     { value: "500+", label: "Walls Finished", icon: "badge" },
-    { value: "10+ Yrs", label: "Master Craft", icon: "award" },
+    { value: "18+ Yrs", label: "Experience", icon: "award" },
     { value: "Free", label: "Site Visit Pindi & Isb", icon: "pin" },
-    { value: "3–15 Yr", label: "Written Warranty", icon: "shield" },
+    { value: "Lifetime", label: "Warranty on Select Finishes", icon: "shield" },
   ],
 } as const;
 
