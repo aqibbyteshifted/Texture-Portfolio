@@ -43,7 +43,7 @@ export const posts: BlogPost[] = [
     category: msg("Buying guide"),
     date: "2026-10-12",
     readMinutes: 4,
-    cover: "/images/proj-dha-villa42.jpg",
+    cover: "/images/work/travertine-house-1.jpg",
     cta: "rockwall-aggregates",
     body: [
       { type: "p", text: "Rockwall and Italian travertine are two of the most requested finishes on villas. They look nothing alike and they are built for different jobs, so the right choice depends on where the wall is and what you want it to feel like." },
@@ -58,7 +58,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Cost" },
       { type: "p", text: `Our turnkey rates are ${formatPKR(effectiveRate(rockwall))} per sq ft for Rockwall and ${formatPKR(effectiveRate(travertine))} per sq ft for Travertine Texture${hasOffer(travertine) ? " (current offer price)" : ""}, including material and master karigar labour. Across all our finishes the range is ${formatPKR(priceRange.min)} to ${formatPKR(priceRange.max)} per sq ft.` },
       { type: "h2", text: "Using both together" },
-      { type: "p", text: "Many homes pair the two: a Rockwall base for weight and durability, with travertine bands or cantilevers for elegance. Our Villa 42 project in DHA Phase 6 combines a Rockwall charcoal finish with Italian travertine bands." },
+      { type: "p", text: "Many homes pair the two: a Rockwall base for weight and durability, with travertine bands or cantilevers for elegance." },
       { type: "h2", text: "A simple rule of thumb" },
       { type: "ul", items: [
         "Boundary walls, gates and low walls that get abused: Rockwall.",
@@ -75,7 +75,7 @@ export const posts: BlogPost[] = [
     category: msg("Cost guide"),
     date: "2026-10-20",
     readMinutes: 4,
-    cover: "/images/rw-dha-villa42.jpg",
+    cover: "/images/work/rockwall-house-grey.jpg",
     cta: "italian-travertine",
     body: [
       { type: "p", text: "Two quotes for the same wall can differ a lot. Knowing what goes into the price makes it easy to compare them fairly." },

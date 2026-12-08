@@ -1,25 +1,118 @@
 import type { Project } from "@/types";
 
-/** Rockwall product page: "Recent Projects in Lahore" */
-export const projects: Project[] = [
-  { id: "dha-villa-42", slug: "villa-42-main-elevation-dha-phase-6", areaSqft: 4200, title: "Villa 42 Main Elevation", location: "DHA Phase 6, Lahore", sector: "DHA Lahore", type: "2 Kanal Residential", scope: "Full Elevation & Boundary", completed: "Jan 2025", description: "Combined 4,200 sq ft Rockwall charcoal finish with Italian travertine bands.", textures: ["Rockwall", "Travertine"], image: "/images/rw-dha-villa42.jpg", badge: "2 Kanal Residential" },
-  { id: "bahria-c-wall", slug: "boundary-perimeter-wall-bahria-town", areaSqft: 1850, title: "Boundary Perimeter Wall", location: "Bahria Town Sector C", sector: "Bahria Town", type: "1 Kanal Villa", scope: "Boundary Wall Surface", completed: "Nov 2024", description: "1,850 sq ft continuous damp-proof aggregate plastering across street-facing walls.", textures: ["Rockwall"], image: "/images/rw-bahria-wall.jpg", badge: "1 Kanal Villa" },
-  { id: "gulberg-pillars", slug: "contemporary-porch-pillars-gulberg", title: "Contemporary Porch Pillars", location: "Gulberg III, Lahore", sector: "Gulberg", type: "Renovation & Retrofit", scope: "Car Porch Pillars & Beams", completed: "Dec 2024", description: "Replaced deteriorating stucco with high-density rockwall stone formulation.", textures: ["Rockwall"], image: "/images/rw-gulberg-pillars.jpg", badge: "Renovation & Retrofit" },
-  { id: "lake-city-facade", slug: "modern-front-facade-lake-city", areaSqft: 3100, title: "Modern Front Facade", location: "Lake City, Lahore", sector: "Lake City", type: "Sector M Residential", scope: "Full Front Elevation", completed: "Feb 2025", description: "3,100 sq ft seamless application with stainless steel expansion joint trims.", textures: ["Rockwall"], image: "/images/rw-lake-city.jpg", badge: "Sector M Residential" },
-  { id: "mm-alam-plaza", slug: "commercial-plaza-elevation-mm-alam-road", title: "Commercial Plaza Elevation", location: "MM Alam Road, Gulberg", sector: "Gulberg", type: "Commercial Landmark", scope: "Commercial Exterior Cladding", completed: "Oct 2024", description: "Heavy-duty commercial exterior facade resisting high vehicular carbon exhaust.", textures: ["Rockwall"], image: "/images/rw-mm-alam.jpg", badge: "Commercial Landmark" },
-  { id: "model-town-planters", slug: "perimeter-wall-and-planters-model-town", title: "Perimeter Wall & Planters", location: "Model Town, Block G", sector: "Model Town", type: "Colonial Renovation", scope: "Garden Planters & Wall", completed: "Dec 2024", description: "Sandstone-ochre aggregate formulation blending with mature garden landscape.", textures: ["Rockwall"], image: "/images/rw-model-town.jpg", badge: "Colonial Renovation" },
+/**
+ * "Our Work": only real Zain & Co photos. The home page shows the first six, in this order.
+ *
+ * To add a project, put the photo in /public/images/work and add an entry. `location`, `sector`, `completed` and
+ * `areaSqft` are optional: fill them only when you know them. Set `sector` to match `sectors` in data/areas.ts and
+ * the project also appears on that area page. Do not use stock, downloaded or generated pictures here.
+ */
+export const allProjects: Project[] = [
+  {
+    id: "travertine-classic-villa",
+    slug: "travertine-classic-villa-elevation",
+    title: "Classic Villa in Travertine Texture",
+    type: "Residential Elevation",
+    scope: "Front Elevation & Boundary",
+    description: "A cream travertine-look finish across the front elevation, porch and boundary wall, framed with darker mouldings.",
+    textures: ["Travertine"],
+    image: "/images/work/travertine-house-1.jpg",
+  },
+  {
+    id: "rockwall-grey-house",
+    slug: "grey-rockwall-modern-house",
+    title: "Modern House in Grey Rockwall",
+    type: "Residential Elevation",
+    scope: "Front & Side Elevation",
+    description: "Two shades of grey Rockwall Texture with groove lines on a corner-facing modern home.",
+    textures: ["Rockwall"],
+    image: "/images/work/rockwall-house-grey.jpg",
+  },
+  {
+    id: "rockwall-arched-boundary",
+    slug: "arched-boundary-wall-rockwall",
+    title: "Arched Boundary Wall",
+    type: "Boundary Wall",
+    scope: "Boundary Wall & Gate Pillars",
+    description: "Grey Rockwall Texture with raised arches and dark framing along a street-facing boundary wall.",
+    textures: ["Rockwall"],
+    image: "/images/work/rockwall-boundary-1.jpg",
+    gallery: ["/images/work/rockwall-boundary-2.jpg"],
+  },
+  {
+    id: "color-crete-corner",
+    slug: "color-crete-block-elevation",
+    title: "Block-Pattern Elevation in Color Crete",
+    type: "Residential Elevation",
+    scope: "Multi-Storey Elevation",
+    description: "A warm yellow Color Crete finish with block lines and decorative bands, photographed while work was under way.",
+    textures: ["Color Crete"],
+    image: "/images/work/colorcrete-building-1.jpg",
+    badge: "Work in Progress",
+  },
+  {
+    id: "travertine-corner",
+    slug: "travertine-window-facade",
+    title: "Travertine Facade with Window Mouldings",
+    type: "Residential Elevation",
+    scope: "Facade & Mouldings",
+    description: "A soft beige travertine-look surface with matching mouldings around the windows and cornice.",
+    textures: ["Travertine"],
+    image: "/images/work/travertine-house-2.jpg",
+  },
+  {
+    id: "rockwall-framed-front",
+    slug: "framed-grey-front-elevation",
+    title: "Framed Grey Front Elevation",
+    type: "Residential Elevation",
+    scope: "Front Elevation",
+    description: "Light grey walls with a darker Rockwall frame that gives the front elevation depth.",
+    textures: ["Rockwall"],
+    image: "/images/work/rockwall-house-front.jpg",
+  },
+  {
+    id: "travertine-boundary",
+    slug: "travertine-boundary-and-elevation",
+    title: "Travertine Boundary & Elevation",
+    type: "Residential Elevation",
+    scope: "Boundary Wall & Elevation",
+    description: "Long horizontal travertine blocks on the boundary wall, continued up the house with accent panels.",
+    textures: ["Travertine"],
+    image: "/images/work/travertine-house-3.jpg",
+  },
+  {
+    id: "rockwall-curved",
+    slug: "curved-front-dark-rockwall",
+    title: "Curved Front in Dark Shade",
+    type: "Residential Elevation",
+    scope: "Front Elevation",
+    description: "A deep charcoal and grey scheme following the curved balcony line of the house.",
+    textures: ["Rockwall"],
+    image: "/images/work/rockwall-house-dark.jpg",
+  },
+  {
+    id: "color-crete-tower",
+    slug: "color-crete-multi-storey-building",
+    title: "Multi-Storey Building in Color Crete",
+    type: "Building Elevation",
+    scope: "Full Front Elevation",
+    description: "Color Crete finish on the balconies and front of a multi-storey building, photographed during application.",
+    textures: ["Color Crete"],
+    image: "/images/work/colorcrete-building-2.jpg",
+    badge: "Work in Progress",
+  },
+  {
+    id: "microcement-floor",
+    slug: "seamless-microcement-floor",
+    title: "Seamless Microcement Floor",
+    type: "Interior Floor",
+    scope: "Floor Finish",
+    description: "A joint-free grey microcement floor with soft tonal movement.",
+    textures: ["Microcement"],
+    image: "/images/work/microcement-floor.jpg",
+  },
 ];
 
-/** Home page "See the Transformation" grid */
-export const homeProjects: Project[] = [
-  { id: "h-dha-42", slug: "villa-42-facade-overhaul-dha-phase-6", title: "Villa 42 Facade Overhaul", location: "DHA Phase 6", sector: "DHA Lahore", type: "1-Kanal Elevation", scope: "Full Elevation", completed: "Jan 2025", description: "Combination of Rockwall aggregate base and Italian vein travertine cantilevers.", textures: ["Rockwall", "Travertine"], image: "/images/proj-dha-villa42.jpg" },
-  { id: "h-bahria", slug: "contemporary-residence-bahria-town-sector-c", title: "Contemporary Residence", location: "Bahria Town Sector C", sector: "Bahria Town", type: "Exterior Boundary & Porch", scope: "Boundary & Porch", completed: "Nov 2024", description: "Graffiato swirl finish with an anti-fungal clear coat resisting rainy conditions.", textures: ["Graffiato"], image: "/images/proj-bahria-residence.jpg" },
-  { id: "h-gulberg", slug: "penthouse-accent-wall-gulberg-iii", title: "Penthouse Accent Wall", location: "Gulberg III", sector: "Gulberg", type: "Interior Lounge & Foyer", scope: "Accent Wall", completed: "Dec 2024", description: "Microcement terracotta finish paired with warm cove accent lighting.", textures: ["Microcement"], image: "/images/proj-gulberg-penthouse.jpg" },
-  { id: "h-johar", slug: "modern-villa-elevation-johar-town", title: "Modern Villa Elevation", location: "Johar Town Phase 2", sector: "Johar Town", type: "Boundary & Front Pillar", scope: "Elevation", completed: "Feb 2025", description: "Heavy rugged rockwall stone finish with dark charcoal highlighting grooves.", textures: ["Rockwall"], image: "/images/proj-johar-villa.jpg" },
-  { id: "h-model", slug: "executive-bungalow-model-town", title: "Executive Bungalow", location: "Model Town", sector: "Model Town", type: "Formal Drawing & Dining", scope: "Interior", completed: "Dec 2024", description: "Polished Stucco Texture Venetian plaster with warm greige alabaster sheen.", textures: ["Stucco"], image: "/images/proj-model-town-bungalow.jpg" },
-  { id: "h-wapda", slug: "design-studio-gallery-wapda-town", areaSqft: 4200, title: "Design Studio Gallery", location: "WAPDA Town", sector: "WAPDA Town", type: "Boutique Showroom Facade", scope: "Exterior", completed: "Oct 2024", description: "Artisan travertine troweled finish across 4,200 sq ft exterior elevation.", textures: ["Travertine"], image: "/images/proj-wapda-showroom.jpg" },
-];
-
-export const allProjects: Project[] = [...homeProjects, ...projects];
+export const homeProjects: Project[] = allProjects.slice(0, 6);
 
 export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug);

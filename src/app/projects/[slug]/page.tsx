@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProject((await params).slug);
   if (!p) return {};
   return {
-    title: `${p.title}, ${p.location}`,
-    description: clip(`${p.description} ${p.type} project in ${p.location}, completed ${p.completed} by Zain & Co.`),
+    title: [p.title, p.location].filter(Boolean).join(", "),
+    description: clip(`${p.description} ${p.type} work by Zain & Co${p.location ? ` in ${p.location}` : ""}.`),
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { images: [{ url: p.image }] },
   };
@@ -42,14 +42,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   const finishes = project.textures.map((c) => getTextureByCategory(c)).filter((x): x is Texture => Boolean(x));
   const similar = allProjects
-    .filter((p) => p.slug !== project.slug && (p.sector === project.sector || p.textures.some((c) => project.textures.includes(c))))
+    .filter((p) => p.slug !== project.slug && p.textures.some((c) => project.textures.includes(c)))
     .slice(0, 3);
 
   const facts: { icon: typeof MapPin; label: string; value: string }[] = [
-    { icon: MapPin, label: t("Location"), value: project.location },
+    ...(project.location ? [{ icon: MapPin, label: t("Location"), value: project.location }] : []),
     { icon: Tag, label: t("Project type"), value: t(project.type) },
     { icon: Hammer, label: t("Contract Scope"), value: t(project.scope) },
-    { icon: CalendarCheck, label: t("Completed"), value: project.completed },
+    ...(project.completed ? [{ icon: CalendarCheck, label: t("Completed"), value: project.completed }] : []),
     { icon: Layers, label: t("Finishes used"), value: finishes.map((f) => t(f.name)).join(" + ") || project.textures.join(" + ") },
     ...(project.areaSqft ? [{ icon: Ruler, label: t("Surface area"), value: `${formatNumber(project.areaSqft)} ${t("sq ft")}` }] : []),
   ];
@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     name: project.title,
     description: project.description,
     image: `${site.url}${project.image}`,
-    locationCreated: { "@type": "Place", name: project.location },
+    ...(project.location ? { locationCreated: { "@type": "Place", name: project.location } } : {}),
     creator: { "@type": "HomeAndConstructionBusiness", name: site.group, url: site.url },
   };
 
@@ -78,10 +78,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <section className="container-page grid gap-8 py-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:py-12">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink shadow-lift">
-          <Image src={project.image} alt={`${t(project.title)}, ${project.location}`} fill priority sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
+          <Image src={project.image} alt={t(project.title)} fill priority sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col">
-          <p className="text-xs font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Case Study")}</p>
+          <p className="text-xs font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Our Work")}</p>
           <h1 className="mt-2 text-4xl leading-[1.05] font-extrabold">{t(project.title)}</h1>
           <p className="mt-4 leading-relaxed text-ink-soft">{t(project.description)}</p>
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
@@ -98,12 +98,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <Button href={quoteHref({ texture: finishes[0]?.slug })} size="lg">
               {t("Quote a similar wall")} <ArrowRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
             </Button>
-            <Button href={whatsappLink(`Salam Zain & Co, I saw your "${project.title}" project (${project.location}) and want something similar.`)} variant="whatsapp" size="lg">
+            <Button href={whatsappLink(`Salam Zain & Co, I saw your "${project.title}" work on your website and want something similar.`)} variant="whatsapp" size="lg">
               <WhatsAppIcon className="size-5" /> {t("Ask about this project")}
             </Button>
           </div>
         </div>
       </section>
+
+      {project.gallery && (
+        <ul className="container-page grid gap-5 pb-12 sm:grid-cols-2">
+          {project.gallery.map((src) => (
+            <li key={src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image src={src} alt={t(project.title)} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+            </li>
+          ))}
+        </ul>
+      )}
 
       {finishes.length > 0 && (
         <section className="border-y border-line bg-sunken/60 py-16 sm:py-20">
@@ -124,7 +134,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <section className="container-page py-16 sm:py-20">
           <SectionHeading eyebrow={t("Execution Portfolio")} title={t("Similar projects")} />
           <div className="mt-8">
-            <ProjectGrid projects={similar} filterBy="sector" />
+            <ProjectGrid projects={similar} />
           </div>
         </section>
       )}

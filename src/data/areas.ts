@@ -9,7 +9,7 @@ export interface Area {
   /** Shorter name for the search-result title when `name` is long */
   seoName?: string;
   /** Sector names used by data/projects.ts (empty until there are projects in that area) */
-  sectors: Project["sector"][];
+  sectors: NonNullable<Project["sector"]>[];
   /** Matches a value in locationOptions (data/site.ts) so the quote form is prefilled */
   locationValue: string;
   neighbourhoods: string[];
@@ -19,8 +19,8 @@ export interface Area {
 
 /**
  * Pages at /areas/[slug]. Local detail (projects, reviews) is pulled from the other data files, so these pages
- * improve automatically as you add projects and reviews for each area. Islamabad, Rawalpindi and Karachi have no
- * projects listed yet: add them to data/projects.ts (and a matching `sectors` value) when you have real photos.
+ * improve automatically as you add projects and reviews for each area: give a project in data/projects.ts a
+ * `sector` listed here.
  */
 export const areas: Area[] = [
   {

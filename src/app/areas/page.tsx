@@ -33,7 +33,7 @@ export default async function AreasPage() {
             <p className="mt-2 max-w-3xl text-sm text-ink-soft sm:text-base">{t(c.climate)}</p>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((a) => {
-                const count = allProjects.filter((p) => a.sectors.includes(p.sector)).length;
+                const count = allProjects.filter((p) => p.sector !== undefined && a.sectors.includes(p.sector)).length;
                 return (
                   <li key={a.slug}>
                     <Link href={`/areas/${a.slug}`} className="group flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition-shadow hover:shadow-lift">

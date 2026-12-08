@@ -1,7 +1,6 @@
-import { CheckCheck } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { BeforeAfterSlider } from "@/components/features/BeforeAfterSlider";
+import { Button } from "@/components/ui/Button";
 import { ProjectGrid } from "@/components/features/ProjectGrid";
 import { homeProjects } from "@/data/projects";
 import { getI18n } from "@/i18n/server";
@@ -13,26 +12,16 @@ export async function Transformation() {
       <div className="container-page">
         <SectionHeading
           align="center"
-          eyebrow={t("Transformational Execution")}
-          title={t("Wall Texture Before and After")}
-          description={t("Real homes in DHA Lahore, Bahria Town, and Gulberg upgraded from raw grey cement plaster to breathtaking architectural statements.")}
+          eyebrow={t("Our Work")}
+          title={t("Recent Wall Texture Work")}
+          description={t("Photos from our own sites: house elevations, boundary walls, buildings and floors.")}
         />
 
         <Reveal className="mt-10">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-brand-500 uppercase">{t("Case Study • Phase 6 DHA Lahore")}</p>
-              <h3 className="text-xl font-bold sm:text-2xl">{t("Raw Cement Plaster to Travertine Texture")}</h3>
-            </div>
-            <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
-              <CheckCheck aria-hidden="true" className="size-4" /> {t("Completed in 8 Days")}
-            </span>
+          <ProjectGrid projects={homeProjects} />
+          <div className="mt-8 text-center">
+            <Button href="/projects" variant="secondary">{t("See all our work")}</Button>
           </div>
-          <BeforeAfterSlider before="/images/before.jpg" after="/images/after.jpg" />
-        </Reveal>
-
-        <Reveal className="mt-12">
-          <ProjectGrid projects={homeProjects} filterBy="sector" />
         </Reveal>
       </div>
     </section>

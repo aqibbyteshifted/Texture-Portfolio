@@ -82,14 +82,17 @@ export interface Project {
   /** Surface area in sq ft when known */
   areaSqft?: number;
   title: string;
-  location: string;
-  sector: "DHA Lahore" | "Bahria Town" | "Gulberg" | "Johar Town" | "Model Town" | "WAPDA Town" | "Lake City";
+  location?: string;
+  /** Matches `sectors` in data/areas.ts so the project shows on that area page */
+  sector?: "DHA Lahore" | "Bahria Town" | "Gulberg" | "Johar Town" | "Model Town" | "WAPDA Town" | "Lake City";
   type: string;
   scope: string;
-  completed: string;
+  completed?: string;
   description: string;
   textures: string[];
   image: string;
+  /** More photos of the same job */
+  gallery?: string[];
   badge?: string;
 }
 

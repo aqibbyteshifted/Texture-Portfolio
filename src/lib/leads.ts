@@ -41,7 +41,10 @@ async function postToWebhook(lead: LeadRecord) {
     body: JSON.stringify(lead),
     signal: AbortSignal.timeout(8000),
   });
-  return res.ok;
+  // A broken Google Apps Script answers 200 with an HTML error page, so HTML never counts as accepted.
+  const accepted = res.ok && !res.headers.get("content-type")?.includes("text/html");
+  if (!accepted) console.error("[leads] webhook rejected lead", lead.ref, res.status);
+  return accepted;
 }
 
 /* Minimal in-memory rate limit: 5 submissions / 10 min per IP (per server instance). */

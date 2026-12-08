@@ -15,7 +15,7 @@ import { TextureCard } from "@/components/features/TextureCard";
 import { TextureGallery } from "@/components/features/TextureGallery";
 import { SampleBoards } from "@/components/sections/SampleBoards";
 import { TextureGuideSections } from "@/components/sections/TextureGuideSections";
-import { homeProjects, projects } from "@/data/projects";
+import { allProjects } from "@/data/projects";
 import { getShades } from "@/data/shades";
 import { getTexture, textures } from "@/data/textures";
 import { site } from "@/data/site";
@@ -48,8 +48,7 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
   const { t } = await getI18n();
 
   const related = textures.filter((x) => x.slug !== texture.slug).slice(0, 3);
-  const caseStudies =
-    texture.category === "Rockwall" ? projects : homeProjects.filter((p) => p.textures.includes(texture.category));
+  const caseStudies = allProjects.filter((p) => p.textures.includes(texture.category));
   const shades = getShades(texture.slug);
 
   const productJsonLd = {
@@ -237,9 +236,9 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
       {caseStudies.length > 0 && (
         <section className="border-y border-line bg-sunken/60 py-16 sm:py-20">
           <div className="container-page">
-            <SectionHeading eyebrow={t("Execution Portfolio")} title={t("Recent Projects")} />
+            <SectionHeading eyebrow={t("Execution Portfolio")} title={t("Our work in this finish")} />
             <div className="mt-8">
-              <ProjectGrid projects={caseStudies} variant="spec" filterBy="sector" />
+              <ProjectGrid projects={caseStudies} variant="spec" />
             </div>
           </div>
         </section>

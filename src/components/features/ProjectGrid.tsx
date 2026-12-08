@@ -12,19 +12,18 @@ interface Props {
   projects: Project[];
   /** "work": image-led cards (home). "spec": adds contract-scope footer (product page). */
   variant?: "work" | "spec";
-  filterBy?: "sector" | "texture";
 }
 
-export function ProjectGrid({ projects, variant = "work", filterBy = "sector" }: Props) {
+export function ProjectGrid({ projects, variant = "work", }: Props) {
   const t = useT();
   const options = useMemo(() => {
-    const values = filterBy === "sector" ? projects.map((p) => p.sector) : projects.flatMap((p) => p.textures);
+    const values = projects.flatMap((p) => p.textures);
     return ["All", ...Array.from(new Set(values))];
-  }, [projects, filterBy]);
+  }, [projects]);
   const [active, setActive] = useState("All");
 
   const visible = projects.filter(
-    (p) => active === "All" || (filterBy === "sector" ? p.sector === active : p.textures.includes(active)),
+    (p) => active === "All" || p.textures.includes(active),
   );
 
   return (
@@ -56,26 +55,37 @@ export function ProjectGrid({ projects, variant = "work", filterBy = "sector" }:
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src={p.image}
-                alt={`${t(p.title)}, ${p.location}`}
+                alt={[t(p.title), p.location].filter(Boolean).join(", ")}
                 fill
                 sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              {(p.badge || p.type) && (
+              {p.badge && (
                 <span className="absolute start-3 bottom-3 rounded-md bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
-                  {t(p.badge ?? p.type)}
+                  {t(p.badge)}
                 </span>
               )}
             </div>
             <div className="p-5">
               <div className="flex items-center justify-between gap-3 text-xs text-ink-muted">
                 <span className="flex items-center gap-1 font-semibold text-brand-600">
-                  <MapPin aria-hidden="true" className="size-3.5" /> {p.location}
+                  {p.location ? (
+                    <>
+                      <MapPin aria-hidden="true" className="size-3.5" /> {p.location}
+                    </>
+                  ) : (
+                    p.textures.map((c) => t(c)).join(" + ")
+                  )}
                 </span>
                 <span className="flex items-center gap-1">
-                  <CalendarCheck aria-hidden="true" className="size-3.5" />{" "}
-                  {variant === "spec" ? t("Completed {date}", { date: p.completed }) : t(p.type)}
+                  {variant === "spec" && p.completed ? (
+                    <>
+                      <CalendarCheck aria-hidden="true" className="size-3.5" /> {t("Completed {date}", { date: p.completed })}
+                    </>
+                  ) : (
+                    t(p.type)
+                  )}
                 </span>
               </div>
               <h3 className="mt-2 text-lg font-bold text-ink">

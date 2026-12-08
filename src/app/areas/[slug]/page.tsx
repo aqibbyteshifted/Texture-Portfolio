@@ -48,7 +48,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
   const cityName = t(city.name);
   const surcharge = locationOptions.find((l) => l.value === area.locationValue)?.surcharge ?? 0;
 
-  const local = allProjects.filter((p) => area.sectors.includes(p.sector));
+  const local = allProjects.filter((p) => p.sector !== undefined && area.sectors.includes(p.sector));
   const shown = local.length > 0 ? local : allProjects.slice(0, 3);
   const reviews = testimonials.filter((r) => area.keywords.some((k) => r.meta.includes(k)));
 
@@ -166,11 +166,11 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
       <section className="container-page py-16 sm:py-20">
         <SectionHeading
           eyebrow={t("Execution Portfolio")}
-          title={local.length > 0 ? t("Recent work in {area}", { area: name }) : t("Recent work in Lahore")}
-          description={local.length > 0 ? undefined : t("We are adding photos from {area} soon. Here is some of our recent work in Lahore.", { area: name })}
+          title={local.length > 0 ? t("Recent work in {area}", { area: name }) : t("Our recent work")}
+          description={local.length > 0 ? undefined : t("We are adding photos from {area} soon. Here is some of our recent work.", { area: name })}
         />
         <div className="mt-8">
-          <ProjectGrid projects={shown} filterBy="sector" />
+          <ProjectGrid projects={shown} />
         </div>
       </section>
 

@@ -5,9 +5,9 @@ import { allProjects } from "@/data/projects";
 import { getI18n } from "@/i18n/server";
 
 export const metadata: Metadata = {
-  title: "Wall Texture Projects in Lahore",
+  title: "Our Wall Texture Work",
   description:
-    "Completed wall texture, facade and interior finishing projects by Zain & Co across DHA, Bahria Town, Gulberg, Model Town, Johar Town and WAPDA Town.",
+    "Photos of Zain & Co work: Travertine, Rockwall, Color Crete and Microcement on house elevations, boundary walls, buildings and floors.",
   alternates: { canonical: "/projects" },
 };
 
@@ -19,11 +19,11 @@ export default async function ProjectsPage() {
         as="h1"
         eyebrow={t("Execution Portfolio")}
         title={t("Our Projects")}
-        description={t("Completed facades, boundary walls and interiors across Lahore. Open any project for its finishes, scope and a quote for a similar wall.")}
+        description={t("Photos from our own sites. Open any one to see the finish used and get a quote for a similar wall.")}
       />
       <div className="mt-10">
-        <h2 className="sr-only">{t("Completed wall texture projects")}</h2>
-        <ProjectGrid projects={allProjects} filterBy="sector" />
+        <h2 className="sr-only">{t("Our wall texture work")}</h2>
+        <ProjectGrid projects={allProjects} />
       </div>
     </div>
   );
