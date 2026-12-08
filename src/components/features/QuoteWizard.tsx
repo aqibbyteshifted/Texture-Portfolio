@@ -8,7 +8,7 @@ import { Field } from "@/components/ui/Field";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Rate } from "@/components/ui/Rate";
 import { TextureImage } from "@/components/ui/TextureImage";
-import { locationOptions } from "@/data/site";
+import { locationOptions, outstationNote } from "@/data/site";
 import { findShade, getShades } from "@/data/shades";
 import { textures } from "@/data/textures";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
@@ -203,6 +203,7 @@ export function QuoteWizard() {
               <Field label={t("Site Location")} as="select" value={location} onChange={(e) => setLocation(e.target.value)} options={locationOptions.map((l) => ({ value: l.value, label: t(l.label) }))} />
               <Field label={t("Phase / Block / Street (optional)")} value={detail} onChange={(e) => setDetail(e.target.value)} placeholder={t("e.g. Phase 6, Sector C")} />
             </div>
+            {loc.city === "other" && <p role="note" className="mt-2 rounded-lg border border-line bg-brand-50 p-3 text-xs leading-relaxed text-ink-soft">{t(outstationNote)}</p>}
           </div>
         )}
 

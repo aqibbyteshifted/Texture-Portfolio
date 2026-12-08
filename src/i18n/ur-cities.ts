@@ -5,21 +5,21 @@ export const urCities: Record<string, string> = {
   Rawalpindi: "راولپنڈی",
   Karachi: "کراچی",
   "Architectural Finishes • Pakistan": "آرکیٹیکچرل فنشز • پاکستان",
-  "Premier Architectural Contractors • Lahore, Islamabad, Rawalpindi & Karachi": "ممتاز آرکیٹیکچرل کنٹریکٹرز • لاہور، اسلام آباد، راولپنڈی اور کراچی",
+  "Premier Architectural Contractors • Islamabad, Rawalpindi, Lahore & Karachi": "ممتاز آرکیٹیکچرل کنٹریکٹرز • اسلام آباد، راولپنڈی، لاہور اور کراچی",
   "Cities We Serve": "ہم جن شہروں میں کام کرتے ہیں",
   Coverage: "کوریج",
   "We also work in": "ہم ان شہروں میں بھی کام کرتے ہیں",
   "Premier Wall Crafters • PEC Registered": "ممتاز وال کرافٹرز • PEC رجسٹرڈ",
-  "Premium rockwall, authentic Italian travertine, refined stucco, microcement, limewash and epoxy finishes crafted for luxury residences across Lahore, Islamabad, Rawalpindi and Karachi.":
-    "پریمیم راک وال، اصل اطالوی ٹریورٹائن، نفیس اسٹکو، مائیکرو سیمنٹ، لائم واش اور ایپاکسی فنش، لاہور، اسلام آباد، راولپنڈی اور کراچی کی شاندار رہائش گاہوں کے لیے۔",
-  "Premier architectural surface finishing contractor serving Lahore, Islamabad, Rawalpindi and Karachi, specializing in rockwall textures, travertine plastering, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades for luxury villas and commercial landmarks.":
-    "لاہور، اسلام آباد، راولپنڈی اور کراچی میں خدمات فراہم کرنے والے ممتاز آرکیٹیکچرل سرفیس فنشنگ کنٹریکٹر، جو راک وال ٹیکسچر، ٹریورٹائن پلستر، مائیکرو سیمنٹ، لائم واش، ٹیرازو، ایپاکسی فلورنگ اور بیرونی مونولیتھک فیسیڈ میں مہارت رکھتے ہیں۔",
-  "Do you work outside Lahore, in Islamabad, Rawalpindi and Karachi?": "کیا آپ لاہور کے باہر، اسلام آباد، راولپنڈی اور کراچی میں کام کرتے ہیں؟",
-  "Yes. We take projects in Islamabad, Rawalpindi and Karachi as well as Lahore. Each city has its own building style, plot sizes and weather, so our engineer plans the system for your location. An outstation logistics charge applies and is shown in every estimate. Larger projects in other Punjab cities such as Faisalabad, Gujranwala, Sialkot and Multan are also possible.":
-    "جی ہاں۔ ہم لاہور کے ساتھ اسلام آباد، راولپنڈی اور کراچی میں بھی پراجیکٹ لیتے ہیں۔ ہر شہر کا اپنا طرز تعمیر، پلاٹ سائز اور موسم ہے، اس لیے ہمارا انجینئر آپ کے مقام کے مطابق سسٹم تجویز کرتا ہے۔ دوسرے شہر کی لاجسٹکس چارج لگتا ہے جو ہر تخمینے میں دکھایا جاتا ہے۔ فیصل آباد، گوجرانوالہ، سیالکوٹ اور ملتان جیسے دیگر پنجاب شہروں میں بڑے پراجیکٹ بھی ممکن ہیں۔",
+  "Premium rockwall, authentic Italian travertine, refined stucco, microcement, limewash and epoxy finishes crafted for luxury residences across Islamabad, Rawalpindi, Lahore and Karachi.":
+    "پریمیم راک وال، اصل اطالوی ٹریورٹائن، نفیس اسٹکو، مائیکرو سیمنٹ، لائم واش اور ایپاکسی فنش، اسلام آباد، راولپنڈی، لاہور اور کراچی کی شاندار رہائش گاہوں کے لیے۔",
+  "Premier architectural surface finishing contractor serving Islamabad, Rawalpindi, Lahore and Karachi, specializing in rockwall textures, travertine plastering, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades for luxury villas and commercial landmarks.":
+    "اسلام آباد، راولپنڈی، لاہور اور کراچی میں خدمات فراہم کرنے والے ممتاز آرکیٹیکچرل سرفیس فنشنگ کنٹریکٹر، جو راک وال ٹیکسچر، ٹریورٹائن پلستر، مائیکرو سیمنٹ، لائم واش، ٹیرازو، ایپاکسی فلورنگ اور بیرونی مونولیتھک فیسیڈ میں مہارت رکھتے ہیں۔",
+  "Do you work in Islamabad, Rawalpindi, Lahore and Karachi?": "کیا آپ اسلام آباد، راولپنڈی، لاہور اور کراچی میں کام کرتے ہیں؟",
+  "Yes. We take projects in Islamabad, Rawalpindi, Lahore and Karachi. Each city has its own building style, plot sizes and weather, so our engineer plans the system for your location. An outstation logistics charge applies and is shown in every estimate. Larger projects in other Punjab cities such as Faisalabad, Gujranwala, Sialkot and Multan are also possible.":
+    "جی ہاں۔ ہم اسلام آباد، راولپنڈی، لاہور اور کراچی میں پراجیکٹ لیتے ہیں۔ ہر شہر کا اپنا طرز تعمیر، پلاٹ سائز اور موسم ہے، اس لیے ہمارا انجینئر آپ کے مقام کے مطابق سسٹم تجویز کرتا ہے۔ دوسرے شہر کی لاجسٹکس چارج لگتا ہے جو ہر تخمینے میں دکھایا جاتا ہے۔ فیصل آباد، گوجرانوالہ، سیالکوٹ اور ملتان جیسے دیگر پنجاب شہروں میں بڑے پراجیکٹ بھی ممکن ہیں۔",
   "Areas We Serve": "ہم جن علاقوں میں کام کرتے ہیں",
-  "Lahore, Islamabad, Rawalpindi and Karachi. Homes, plot sizes and weather differ in each city, so we plan the finish for where you live.":
-    "لاہور، اسلام آباد، راولپنڈی اور کراچی۔ ہر شہر میں گھر، پلاٹ سائز اور موسم مختلف ہیں، اس لیے ہم آپ کے علاقے کے مطابق فنش کی منصوبہ بندی کرتے ہیں۔",
+  "Islamabad, Rawalpindi, Lahore and Karachi. Homes, plot sizes and weather differ in each city, so we plan the finish for where you live.":
+    "اسلام آباد، راولپنڈی، لاہور اور کراچی۔ ہر شہر میں گھر، پلاٹ سائز اور موسم مختلف ہیں، اس لیے ہم آپ کے علاقے کے مطابق فنش کی منصوبہ بندی کرتے ہیں۔",
 
   "Islamabad Sectors": "اسلام آباد کے سیکٹرز",
   "DHA Islamabad, Bahria Enclave & Gulberg Greens": "ڈی ایچ اے اسلام آباد، بحریہ انکلیو اور گلبرگ گرینز",

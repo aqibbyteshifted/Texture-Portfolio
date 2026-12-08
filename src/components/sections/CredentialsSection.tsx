@@ -13,9 +13,9 @@ export async function CredentialsSection() {
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
         <div>
           <SectionHeading
-            eyebrow={t("Credentials & Warranty")}
-            title={t("Licensed, Approved and Written Down")}
-            description={t("Every project is backed by registered credentials and a stamped warranty card, so you are never relying on a verbal promise.")}
+            eyebrow={t("Warranty")}
+            title={t("Our Warranty, Written Down")}
+            description={t("Every project is backed by a stamped warranty card, so you are never relying on a verbal promise.")}
           />
           <ul className="mt-8 grid gap-4">
             {credentials.map((c, i) => (

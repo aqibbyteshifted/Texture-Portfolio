@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { ArrowRight, Calculator } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { locationOptions } from "@/data/site";
+import { locationOptions, outstationNote } from "@/data/site";
 import { textures } from "@/data/textures";
 import { useT } from "@/i18n/client";
 import { calculateEstimate, MAX_AREA_SQFT } from "@/lib/pricing";
@@ -34,7 +34,7 @@ export function RapidEstimator() {
     <div className="rounded-xl border border-white/60 bg-surface p-5 text-ink shadow-modal sm:p-6">
       <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Rapid Estimator")}</p>
       <h2 className="mt-1 flex items-center gap-2 text-xl font-bold text-ink">
-        <Calculator aria-hidden="true" className="size-5 text-brand-500" /> {t("Instant Estimate in 30s")}
+        <Calculator aria-hidden="true" className="size-5 text-brand-500" /> {t("Wall Texture Cost Estimate")}
       </h2>
 
       <div className="mt-5 grid gap-4">
@@ -83,6 +83,7 @@ export function RapidEstimator() {
               </option>
             ))}
           </select>
+          {loc.city === "other" && <p role="note" className="mt-2 rounded-lg border border-line bg-brand-50 p-3 text-xs leading-relaxed text-ink-soft">{t(outstationNote)}</p>}
         </div>
       </div>
 

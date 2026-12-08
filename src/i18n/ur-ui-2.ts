@@ -142,7 +142,7 @@ export const urUi2: Record<string, string> = {
   "Give Your Walls a Texture": "اپنی دیواروں کو دیں وہ ٹیکسچر",
   "That Lasts": "جو ہمیشہ قائم رہے",
   "Premium rockwall, authentic Italian travertine, refined stucco, microcement, limewash and epoxy finishes crafted for luxury residences across Lahore, DHA, Bahria Town, and Punjab.":
-    "لاہور، ڈی ایچ اے، بحریہ ٹاؤن اور پنجاب بھر کی لگژری رہائش گاہوں کے لیے پریمیم راک وال، اصلی اٹالین ٹریورٹین، نفیس اسٹکو، مائیکرو سیمنٹ، لائم واش اور ایپوکسی فنشز۔",
+    "لاہور، ڈی ایچ اے، بحریہ ٹاؤن اور پنجاب بھر کی لگژری رہائش گاہوں کے لیے پریمیم راک وال، اصلی ٹریورٹین ٹیکسچر، نفیس اسٹکو، مائیکرو سیمنٹ، لائم واش اور ایپوکسی فنشز۔",
   "Structured Workflow": "منظم طریقہ کار",
   "Our 4-Step Seamless Process": "ہمارا 4 مراحل کا آسان عمل",
   "From the initial consultation to final gloss and warranty issuance, enjoy peace of mind with complete professional transparency.":
@@ -164,7 +164,7 @@ export const urUi2: Record<string, string> = {
   "Real homes in DHA Lahore, Bahria Town, and Gulberg upgraded from raw grey cement plaster to breathtaking architectural statements.":
     "ڈی ایچ اے لاہور، بحریہ ٹاؤن اور گلبرگ کے اصل گھر، جو خام سیمنٹ پلستر سے شاندار آرکیٹیکچرل شاہکار بن گئے۔",
   "Case Study • Phase 6 DHA Lahore": "کیس اسٹڈی • فیز 6 ڈی ایچ اے لاہور",
-  "Raw Cement Plaster to Italian Travertine": "خام سیمنٹ پلستر سے اٹالین ٹریورٹین تک",
+  "Raw Cement Plaster to Travertine Texture": "خام سیمنٹ پلستر سے ٹریورٹین ٹیکسچر تک",
   "Completed in 8 Days": "8 دن میں مکمل",
   "Contractor Excellence": "کنٹریکٹر کی مہارت",
   "Engineered for Lahore's Climate": "لاہور کے موسم کے لیے تیار",

@@ -2,8 +2,6 @@
  * Project status shown on /track. There is no database: when a project starts, add an entry here
  * (or load it from your own API later) and update `stage` and `updated` as work progresses.
  * Give each client a hard-to-guess code, and show only their first name.
- *
- * "ZC-DEMO" is an example entry so the page can be tried. Delete it before launch.
  */
 export const trackingStages = [
   "Site survey and quotation",
@@ -26,22 +24,9 @@ export interface TrackedProject {
   /** Expected handover, ISO format */
   eta: string;
   note?: string;
-  demo?: boolean;
 }
 
-export const trackedProjects: TrackedProject[] = [
-  {
-    code: "ZC-DEMO",
-    firstName: "Sample client",
-    area: "DHA Phase 5, Lahore",
-    finish: "Rockwall Aggregates",
-    stage: 2,
-    updated: "2026-11-14",
-    eta: "2026-11-24",
-    note: "This is a demo entry that shows how project updates look.",
-    demo: true,
-  },
-];
+export const trackedProjects: TrackedProject[] = [];
 
 export function findProject(code: string | undefined) {
   if (!code) return undefined;

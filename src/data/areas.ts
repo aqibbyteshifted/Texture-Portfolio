@@ -6,6 +6,8 @@ export interface Area {
   slug: string;
   city: CityId;
   name: string;
+  /** Shorter name for the search-result title when `name` is long */
+  seoName?: string;
   /** Sector names used by data/projects.ts (empty until there are projects in that area) */
   sectors: Project["sector"][];
   /** Matches a value in locationOptions (data/site.ts) so the quote form is prefilled */
@@ -89,6 +91,7 @@ export const areas: Area[] = [
     slug: "islamabad-societies",
     city: "islamabad",
     name: msg("DHA Islamabad, Bahria Enclave & Gulberg Greens"),
+    seoName: "DHA & Bahria Islamabad",
     sectors: [],
     locationValue: "isb-societies",
     neighbourhoods: ["DHA Islamabad", "Bahria Enclave", "Gulberg Greens", "Park Road", "Chak Shahzad", "Bani Gala"],

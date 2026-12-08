@@ -31,7 +31,7 @@ export async function Footer() {
         <div>
           <Logo size="lg" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-soft">
-            {t("Premier architectural surface finishing contractor serving Lahore, Islamabad, Rawalpindi and Karachi, specializing in rockwall textures, travertine plastering, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades for luxury villas and commercial landmarks.")}
+            {t("Premier architectural surface finishing contractor serving Islamabad, Rawalpindi, Lahore and Karachi, specializing in rockwall textures, travertine plastering, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades for luxury villas and commercial landmarks.")}
           </p>
           <ul className="mt-5 grid gap-2.5 text-sm text-ink-soft">
             <li className="flex gap-2.5">
@@ -54,7 +54,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-base font-bold">{t("Architectural Finishes")}</h3>
+          <h2 className="text-base font-bold">{t("Architectural Finishes")}</h2>
           <ul className="mt-4 grid gap-2.5 text-sm text-ink-soft">
             {textures.map((x) => (
               <li key={x.slug}>
@@ -67,7 +67,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-base font-bold">{t("Cities We Serve")}</h3>
+          <h2 className="text-base font-bold">{t("Cities We Serve")}</h2>
           <ul className="mt-4 grid gap-2.5 text-sm text-ink-soft">
             {cities.map((c) => (
               <li key={c.id} className="flex gap-2">
@@ -81,7 +81,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-base font-bold">{t("Quick Navigation")}</h3>
+          <h2 className="text-base font-bold">{t("Quick Navigation")}</h2>
           <ul className="mt-4 grid gap-2.5 text-sm text-ink-soft">
             {quickLinks.map((item) => (
               <li key={item.label}>
@@ -97,13 +97,15 @@ export async function Footer() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-5 pb-24 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between lg:pb-5">
           <p>
-            © {new Date().getFullYear()} {site.group} Lahore. {t("All rights reserved. Licensed Surface Engineering Contractor.")}
+            © {new Date().getFullYear()} {site.group}. {t("All rights reserved.")}
           </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
-            <span>
-              {t("PEC Registration")} <span className="ltr-run">#{site.pec}</span>
-            </span>
-            <span>{t("DHA Approved Contractor")}</span>
+            {site.pec && (
+              <span>
+                {t("PEC Registration")} <span className="ltr-run">#{site.pec}</span>
+              </span>
+            )}
+            {site.dhaApproved && <span>{t("DHA Approved Contractor")}</span>}
             <Link href="/terms" className="hover:text-brand-600">{t("Terms & Conditions")}</Link>
             <Link href="/privacy" className="hover:text-brand-600">{t("Privacy Policy")}</Link>
             <ManageCookies />

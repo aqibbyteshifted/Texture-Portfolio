@@ -33,9 +33,9 @@ export function ShadePicker({ texture, shades }: { texture: Texture; shades: Sha
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink shadow-lift" aria-live="polite">
-          {texture.image ? (
+          {(texture.closeup ?? texture.image) ? (
             <>
-              <TextureImage src={texture.image} alt={`${texture.name} in ${shade.name}`} swatch={shade.hex} className="grayscale contrast-110" sizes="(min-width: 1024px) 600px, 100vw" />
+              <TextureImage src={texture.closeup ?? texture.image} alt={`${texture.name} in ${shade.name}`} swatch={shade.hex} className="grayscale contrast-110" sizes="(min-width: 1024px) 600px, 100vw" />
               <div className="absolute inset-0 transition-colors duration-500" style={{ backgroundColor: shade.hex, mixBlendMode: "color", opacity: 0.9 }} />
               <div className="absolute inset-0 transition-colors duration-500" style={{ backgroundColor: shade.hex, mixBlendMode: "multiply", opacity: 0.25 }} />
             </>

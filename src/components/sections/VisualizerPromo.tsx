@@ -12,7 +12,7 @@ export async function VisualizerPromo() {
         <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-lift sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Free tool")}</p>
-            <h2 className="mt-2 text-[1.75rem] leading-[1.1] font-bold sm:text-4xl">{t("See the finish on your own wall")}</h2>
+            <h2 className="mt-2 text-[1.75rem] leading-[1.1] font-bold sm:text-4xl">{t("See the texture on your own wall")}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft sm:text-base">
               {t("Upload a photo, tap the wall and try our textures and shades instantly. Download the result or ask for a quote for the look you like.")}
             </p>

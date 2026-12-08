@@ -6,7 +6,7 @@ export function whatsappLink(message: string) {
 
 export const waMessages = {
   start: "Salam Zain & Co, I am ready to start my wall texture project.",
-  visit: "Salam Zain & Co, I would like to book a site visit in Lahore.",
+  visit: "Salam Zain & Co, I would like to book a site visit.",
   consult: "Salam Zain & Co, I would like to consult on wall textures.",
   engineer: "Salam Zain & Co, I would like to chat with a site engineer.",
   sample: (texture: string) =>

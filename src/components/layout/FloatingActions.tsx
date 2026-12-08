@@ -22,7 +22,7 @@ interface Topic {
 }
 
 const topics: Topic[] = [
-  { id: "visit", label: msg("Book a free site visit"), message: "Salam Zain & Co, I would like to book a free site visit in Lahore.", askDetails: true },
+  { id: "visit", label: msg("Book a free site visit"), message: "Salam Zain & Co, I would like to book a site visit.", askDetails: true },
   { id: "price", label: msg("Get a price for my walls"), message: "Salam Zain & Co, I would like a price estimate for my walls.", askDetails: true },
   { id: "choose", label: msg("Help me choose a texture"), message: "Salam Zain & Co, please help me choose the right texture for my project.", askDetails: true },
   { id: "warranty", label: msg("Warranty & process questions"), message: "Salam Zain & Co, I have questions about your warranty and application process.", askDetails: false },
@@ -123,7 +123,7 @@ export function FloatingActions() {
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#efeae2] p-4">
           <p className="max-w-[85%] rounded-2xl rounded-ss-sm bg-white px-3.5 py-2.5 text-sm shadow-sm">
             {t("Salam! 👋 How can we help you today?")}
-            <span className="mt-1 block text-[11px] text-ink-muted">{t("We usually reply within 15 minutes during opening hours.")}</span>
+            <span className="mt-1 block text-[11px] text-ink-muted">{t("We usually reply within 2 hours during opening hours.")}</span>
           </p>
 
           {!topic ? (

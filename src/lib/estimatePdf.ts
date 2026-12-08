@@ -5,7 +5,7 @@ import type { Estimate } from "@/lib/pricing";
 
 export interface EstimatePdfInput {
   textureName: string;
-  /** e.g. "PKR 180 / sq ft" or "PKR 250–750 / sq ft" */
+  /** e.g. "PKR 180 / sq ft" or "PKR 700–7,000 / sq ft" */
   rateLabel: string;
   warrantyYears: number;
   zone: "exterior" | "interior";
@@ -182,7 +182,7 @@ export async function downloadEstimatePdf({ textureName, rateLabel, warrantyYear
   doc.setFontSize(9);
   doc.setTextColor(...MUTED);
   doc.text(`${site.group}  •  ${site.address}`, M, 796);
-  doc.text(`PEC Registration #${site.pec}`, M, 810);
+  if (site.pec) doc.text(`PEC Registration #${site.pec}`, M, 810);
 
   doc.save(`zain-and-co-estimate-${textureName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`);
 }

@@ -12,6 +12,8 @@ export type Block =
 
 export interface BlogPost {
   slug: string;
+  /** Shorter title for search results */
+  seoTitle?: string;
   title: string;
   description: string;
   category: string;
@@ -35,15 +37,16 @@ const boundaryArea = 120 * 5;
 export const posts: BlogPost[] = [
   {
     slug: "rockwall-vs-travertine-lahore",
-    title: "Rockwall vs Italian Travertine: Which Finish Suits Your Lahore Home?",
-    description: "Both are popular on Lahore villas but they do different jobs. Here is how to choose between rugged rockwall and veined travertine plaster.",
+    seoTitle: "Rockwall vs Travertine: Which Suits Your Home?",
+    title: "Rockwall vs Travertine Texture: Which Finish Suits Your Home?",
+    description: "Both are popular on villas but they do different jobs. Here is how to choose between rugged rockwall and veined travertine plaster.",
     category: msg("Buying guide"),
     date: "2026-10-12",
     readMinutes: 4,
     cover: "/images/proj-dha-villa42.jpg",
     cta: "rockwall-aggregates",
     body: [
-      { type: "p", text: "Rockwall and Italian travertine are two of the most requested finishes on Lahore villas. They look nothing alike and they are built for different jobs, so the right choice depends on where the wall is and what you want it to feel like." },
+      { type: "p", text: "Rockwall and Italian travertine are two of the most requested finishes on villas. They look nothing alike and they are built for different jobs, so the right choice depends on where the wall is and what you want it to feel like." },
       { type: "h2", text: "Where each one works best" },
       { type: "p", text: `Rockwall is a rugged stone-aggregate texture applied about ${rockwall.specs.thickness} thick. It is made for exterior exposure: boundary walls, gates, porch columns and facade bands that take sun, rain and street dust every day.` },
       { type: "p", text: `Italian travertine is a smooth, creamy limestone plaster with horizontal veins and small pits, applied about ${travertine.specs.thickness} thick. It suits feature walls, staircases, foyers and entrance facades, and it works both inside and outside.` },
@@ -53,7 +56,7 @@ export const posts: BlogPost[] = [
         "Travertine: a quieter, softer surface that reads as imported natural stone, with warm neutral tones that pair well with timber, glass and brass.",
       ] },
       { type: "h2", text: "Cost" },
-      { type: "p", text: `Our turnkey rates are ${formatPKR(effectiveRate(rockwall))} per sq ft for Rockwall and ${formatPKR(effectiveRate(travertine))} per sq ft for Italian Travertine${hasOffer(travertine) ? " (current offer price)" : ""}, including material and master karigar labour. Across all our finishes the range is ${formatPKR(priceRange.min)} to ${formatPKR(priceRange.max)} per sq ft.` },
+      { type: "p", text: `Our turnkey rates are ${formatPKR(effectiveRate(rockwall))} per sq ft for Rockwall and ${formatPKR(effectiveRate(travertine))} per sq ft for Travertine Texture${hasOffer(travertine) ? " (current offer price)" : ""}, including material and master karigar labour. Across all our finishes the range is ${formatPKR(priceRange.min)} to ${formatPKR(priceRange.max)} per sq ft.` },
       { type: "h2", text: "Using both together" },
       { type: "p", text: "Many homes pair the two: a Rockwall base for weight and durability, with travertine bands or cantilevers for elegance. Our Villa 42 project in DHA Phase 6 combines a Rockwall charcoal finish with Italian travertine bands." },
       { type: "h2", text: "A simple rule of thumb" },
@@ -67,7 +70,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "wall-texture-cost-lahore",
-    title: "What Decides the Cost of Wall Texturing in Lahore?",
+    title: "What Decides the Cost of Wall Texturing?",
     description: "Finish, area, preparation and scaffolding all move the price. Here is how to understand and compare wall texturing quotes.",
     category: msg("Cost guide"),
     date: "2026-10-20",
@@ -97,7 +100,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "monsoon-proof-your-walls",
-    title: "How to Protect Boundary Walls from Lahore's Monsoon",
+    title: "How to Protect Boundary Walls from the Monsoon",
     description: "Damp, white salt stains, black algae and hairline cracks: what causes them and what to do before and after you texture a wall.",
     category: msg("Care guide"),
     date: "2026-10-28",
@@ -105,7 +108,7 @@ export const posts: BlogPost[] = [
     cover: "/images/rw-bahria-wall.jpg",
     cta: "rockwall-aggregates",
     body: [
-      { type: "p", text: "Lahore's monsoon is hard on exterior walls. Most of the damage people see afterwards comes from water finding a way in or getting trapped." },
+      { type: "p", text: "The monsoon is hard on exterior walls. Most of the damage people see afterwards comes from water finding a way in or getting trapped." },
       { type: "h2", text: "What the damage looks like" },
       { type: "ul", items: [
         "White powdery marks (efflorescence): salts carried out of the masonry by moisture.",
@@ -129,6 +132,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "measure-your-walls-kanal-marla",
+    seoTitle: "Wall Area Guide: Marla & Kanal to Sq Ft",
     title: "How to Estimate Your Wall Area (Marla and Kanal to Sq Ft)",
     description: "Plot size is not wall area. Here is a simple way to measure your walls and a worked cost example.",
     category: msg("How-to"),

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cities, getCity } from "@/data/cities";
 import { houseGroups, houseLayouts, OPENING_SQFT, type OpeningKind } from "@/data/house";
-import { locationOptions } from "@/data/site";
+import { locationOptions, outstationNote } from "@/data/site";
 import { textures } from "@/data/textures";
 import { useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
@@ -191,6 +191,7 @@ export function HouseEstimator() {
                   <option key={l.value} value={l.value}>{t(l.label)}</option>
                 ))}
               </select>
+              {loc.city === "other" && <p role="note" className="mt-2 rounded-lg border border-line bg-brand-50 p-3 text-xs leading-relaxed text-ink-soft">{t(outstationNote)}</p>}
             </div>
           </div>
 

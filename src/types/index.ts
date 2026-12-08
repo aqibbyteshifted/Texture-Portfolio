@@ -45,7 +45,7 @@ export interface Texture {
   rate: number;
   /** Current offer price per sq ft. When set it is what customers pay and what every estimate uses. */
   offerRate?: number;
-  /** Upper end when the rate depends on the system chosen (e.g. epoxy 250 to 750). `rate`/`offerRate` is the "from" price. */
+  /** Upper end when the rate depends on the system chosen (e.g. epoxy 700 to 7,000). `rate`/`offerRate` is the "from" price. */
   rateMax?: number;
   /** Written warranty in years. Defaults to 3. */
   warrantyYears?: number;
@@ -61,6 +61,10 @@ export interface Texture {
   /** Optional until a photo exists; set to e.g. "/images/tex-limewash.jpg" once you add one. */
   image?: string;
   gallery: { src: string; label: string }[];
+  /** Flat close-up used by the shade preview when `image` shows a whole building */
+  closeup?: string;
+  /** Photos of our sample boards */
+  samples?: string[];
   useAreasIntro: string;
   specs: { zone: string; thickness: string; tactility: string; curing: string };
   rating: number;

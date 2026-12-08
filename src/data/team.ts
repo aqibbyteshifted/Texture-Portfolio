@@ -26,7 +26,7 @@ export const team: TeamMember[] = [
     name: "Akib",
     role: "Lead Site Engineer",
     bio: "Runs the laser measurement, moisture checks and sample-board visits, and sends daily WhatsApp site updates.",
-    highlight: "Free site survey across Lahore",
+    highlight: "Free site survey in Pindi, Islamabad & Lahore",
   },
   {
     id: "crew",

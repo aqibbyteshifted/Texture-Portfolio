@@ -6,7 +6,7 @@ import { getI18n } from "@/i18n/server";
 import { msg } from "@/i18n/config";
 
 export const metadata: Metadata = {
-  title: "Colour & Texture Visualizer: Try a Finish on Your Wall",
+  title: "Wall Colour & Texture Visualizer",
   description:
     "Pick a room or upload your own photo, tap a wall and preview Zain & Co finishes and shades on it. Runs in your browser; your photo is never uploaded.",
   alternates: { canonical: "/visualizer" },

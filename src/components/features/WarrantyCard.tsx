@@ -7,8 +7,8 @@ export async function WarrantyCard() {
   const { t } = await getI18n();
   const fields: [string, string][] = [
     [t("Client"), t("Sample Client")],
-    [t("Site"), "DHA Phase 6, Lahore"],
-    [t("Finish"), "Italian Travertine"],
+    [t("Site"), "Bahria Town, Rawalpindi"],
+    [t("Finish"), "Travertine Texture"],
     [t("Area"), "3,500 sq ft"],
   ];
 
@@ -27,7 +27,7 @@ export async function WarrantyCard() {
           </span>
           <div>
             <p className="font-display text-lg leading-tight font-extrabold">ZAIN &amp; CO GROUP</p>
-            <p className="text-[10px] tracking-[0.16em] text-ink-muted uppercase">{t("Architectural Finishes • Lahore")}</p>
+            <p className="text-[10px] tracking-[0.16em] text-ink-muted uppercase">{t("Architectural Finishes • Pakistan")}</p>
           </div>
         </div>
 

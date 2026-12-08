@@ -4,21 +4,23 @@ export const site = {
   group: "Zain & Co Group",
   tagline: "Architectural Finishes • Pakistan",
   description:
-    "Premier architectural surface finishing contractor serving Lahore, Islamabad, Rawalpindi and Karachi: rockwall, travertine, stucco, microcement, limewash, terrazzo, epoxy flooring and exterior monolithic facades with a written warranty.",
+    "Rockwall, travertine, stucco and microcement wall textures in Islamabad, Rawalpindi, Lahore and Karachi. Written warranty. Get a free quote.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.zainandco.pk",
   phone: "+92 309 4977021",
   phoneRaw: "923094977021",
   email: "zainandco123@gmail.com",
   hours: "Mon-Sat 9:00 AM - 7:00 PM",
-  address: "Plot 18-C, Commercial Broadway, DHA Phase 5, Lahore, Pakistan",
-  addressShort: "Main Boulevard, Phase 6 DHA, Lahore, Punjab, Pakistan",
-  pec: "PEC-FIN-7481",
+  address: "Car Chowk, near High Court Bar, Rawalpindi, Pakistan",
+  addressShort: "Car Chowk, near High Court Bar, Rawalpindi, Pakistan",
+  /** PEC registration number. Leave empty unless registered: every PEC mention on the site is hidden while empty. */
+  pec: "" as string,
+  /** Set to true only with written DHA contractor approval. */
+  dhaApproved: false as boolean,
   studio: {
     name: "Zain & Co Surface Gallery",
-    address: "Main Commercial Boulevard, Sector CCA, Phase 5 DHA, Lahore",
+    address: "Car Chowk, near High Court Bar, Rawalpindi, Pakistan",
     hours: "Open Mon–Sat • 9:00 AM – 7:00 PM",
   },
-  geo: { lat: 31.4697, lng: 74.3979 },
   /** Opening hours in Asia/Karachi time. Day 0 = Sunday. Sunday is closed. */
   hoursSchedule: { timeZone: "Asia/Karachi", openDays: [1, 2, 3, 4, 5, 6], opens: "09:00", closes: "19:00" },
   /**
@@ -26,8 +28,6 @@ export const site = {
    * or set GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID to pull them live (see README).
    */
   google: {
-    rating: 4.9,
-    count: 120,
     url: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL ?? "",
   },
   /**
@@ -37,16 +37,16 @@ export const site = {
   announcement: {
     enabled: true,
     id: "free-sample-board-v1",
-    text: msg("Free 1×1 ft sample board with every site visit in Lahore"),
+    text: msg("Free 1×1 ft sample board with every site visit in Rawalpindi, Islamabad & Lahore"),
     cta: msg("Book a visit"),
     href: "/quote",
   },
   /** Used by the map embed and directions link */
-  mapQuery: process.env.NEXT_PUBLIC_MAPS_QUERY ?? "Plot 18-C, Commercial Broadway, DHA Phase 5, Lahore, Pakistan",
+  mapQuery: process.env.NEXT_PUBLIC_MAPS_QUERY ?? "Car Chowk, near High Court Bar, Rawalpindi, Pakistan",
   stats: [
     { value: "500+", label: "Walls Finished", icon: "badge" },
     { value: "10+ Yrs", label: "Master Craft", icon: "award" },
-    { value: "Free", label: "Site Visit Lahore", icon: "pin" },
+    { value: "Free", label: "Site Visit Pindi & Isb", icon: "pin" },
     { value: "3–15 Yr", label: "Written Warranty", icon: "shield" },
   ],
 } as const;
@@ -71,21 +71,25 @@ export const coverageAreas = [
   "WAPDA Town & Valencia",
 ] as const;
 
+/** Shown wherever a visitor picks a location outside the four main cities, and in the FAQ and Terms. */
+export const outstationNote = msg("Outside Islamabad, Rawalpindi, Lahore and Karachi, the property owner provides accommodation for our team. The team's food is arranged and paid by Zain & Co.");
+
 export const locationOptions = [
+  // Order = business priority. The first entry is preselected in every calculator and the quote form.
+  // Outstation logistics surcharges are PLACEHOLDERS: set the real percentage for each city.
+  { value: "isb-sectors", city: "islamabad", label: "Islamabad: F, E, G, D & I Sectors", surcharge: 0 },
+  { value: "isb-societies", city: "islamabad", label: "Islamabad: DHA, Bahria Enclave, Gulberg Greens & Park Road", surcharge: 0 },
+  { value: "rwp-city", city: "rawalpindi", label: "Rawalpindi: Satellite Town, Chaklala & Saddar", surcharge: 0 },
+  { value: "rwp-societies", city: "rawalpindi", label: "Rawalpindi: Bahria Town, DHA & Gulraiz", surcharge: 0 },
   { value: "dha", city: "lahore", label: "DHA Lahore (Phase 1 to 9 & Prism)", surcharge: 0 },
   { value: "bahria", city: "lahore", label: "Bahria Town Lahore / Sector C, D, E", surcharge: 0 },
   { value: "gulberg", city: "lahore", label: "Gulberg & MM Alam Area, Lahore", surcharge: 0 },
   { value: "model", city: "lahore", label: "Model Town / Garden Town, Lahore", surcharge: 0 },
   { value: "johar", city: "lahore", label: "Johar Town / Lake City / WAPDA Town, Lahore", surcharge: 0 },
-  // Outstation logistics surcharges below are PLACEHOLDERS: set the real percentage for each city.
-  { value: "isb-sectors", city: "islamabad", label: "Islamabad: F, E, G, D & I Sectors", surcharge: 0.08 },
-  { value: "isb-societies", city: "islamabad", label: "Islamabad: DHA, Bahria Enclave, Gulberg Greens & Park Road", surcharge: 0.08 },
-  { value: "rwp-city", city: "rawalpindi", label: "Rawalpindi: Satellite Town, Chaklala & Saddar", surcharge: 0.08 },
-  { value: "rwp-societies", city: "rawalpindi", label: "Rawalpindi: Bahria Town, DHA & Gulraiz", surcharge: 0.08 },
   { value: "khi-dha", city: "karachi", label: "Karachi: DHA & Clifton", surcharge: 0.12 },
   { value: "khi-central", city: "karachi", label: "Karachi: Gulshan, Gulistan-e-Jauhar, PECHS & North Nazimabad", surcharge: 0.12 },
   { value: "khi-bahria", city: "karachi", label: "Karachi: Bahria Town, Scheme 33 & Malir", surcharge: 0.12 },
-  { value: "punjab", city: "other", label: "Other Punjab City (Faisalabad, Multan, etc.)", surcharge: 0.08 },
+  { value: "punjab", city: "other", label: "Other City (Faisalabad, Multan, Peshawar, etc.)", surcharge: 0.08 },
 ] as const;
 
 export const processSteps = [
@@ -94,14 +98,14 @@ export const processSteps = [
     title: "Send Your Request",
     description:
       "Submit your square footage estimate or share your architectural elevations directly over WhatsApp to our engineering team.",
-    meta: "Response within 15 minutes",
+    meta: "Response within 2 hours",
     icon: "send",
   },
   {
     step: 2,
     title: "Site Audit & Physical Samples",
     description:
-      "Lead supervisor visits your location in Lahore with physical 1x1 ft sample boards of rockwall, travertine, and microcement to test under your lighting.",
+      "Lead supervisor visits your location with physical 1x1 ft sample boards of rockwall, travertine, and microcement to test under your lighting.",
     meta: "100% Free of Cost",
     icon: "clipboard",
   },
@@ -128,7 +132,7 @@ export const whyUs = [
     icon: "droplets",
     title: "Imported UV & Anti-Fungal Polymers",
     description:
-      "Proprietary acrylic copolymer binders engineered to resist fungal blackening caused by Lahore's monsoon downpours and canal-side humidity.",
+      "Proprietary acrylic copolymer binders engineered to resist fungal blackening caused by monsoon downpours and humidity.",
   },
   {
     icon: "clock",

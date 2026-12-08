@@ -8,9 +8,9 @@ import { allProjects } from "@/data/projects";
 import { getI18n } from "@/i18n/server";
 
 export const metadata: Metadata = {
-  title: "Areas We Serve: Lahore, Islamabad, Rawalpindi & Karachi",
+  title: "Wall Texture Service Areas in Pakistan",
   description:
-    "Zain & Co applies wall texture and facade finishes in Lahore (DHA, Bahria Town, Gulberg, Model Town, Johar Town), Islamabad, Rawalpindi and Karachi.",
+    "Zain & Co applies wall texture and facade finishes in Islamabad, Rawalpindi, Lahore (DHA, Bahria Town, Gulberg) and Karachi.",
   alternates: { canonical: "/areas" },
 };
 
@@ -22,7 +22,7 @@ export default async function AreasPage() {
         as="h1"
         eyebrow={t("Coverage")}
         title={t("Areas We Serve")}
-        description={t("Lahore, Islamabad, Rawalpindi and Karachi. Homes, plot sizes and weather differ in each city, so we plan the finish for where you live.")}
+        description={t("Islamabad, Rawalpindi, Lahore and Karachi. Homes, plot sizes and weather differ in each city, so we plan the finish for where you live.")}
       />
 
       {cities.map((c) => {

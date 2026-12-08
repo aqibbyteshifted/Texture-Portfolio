@@ -92,7 +92,7 @@ Slot booking with real availability, photo upload to your server, a leads dashbo
 * Rates, specs, performance figures for Wash Terrazzo, Nugdi, Velvet Paint, Limewash, Epoxy Flooring.
 * Shade palettes and codes (`shades.ts`), team members, Google rating/count, map address.
 * Guides, area text and care tips are general drafts: review them and add Zain & Co's own specifics (they are indexed by Google).
-* Seven finishes use licence-free stand-in photos (`public/images/stock-*.jpg`, listed with licences in `src/data/stockPhotos.ts`), labelled "Illustrative image". Replace them with your own.
+* All 13 finishes use licence-free stand-in photos (`public/images/stock-*.jpg`, listed with licences in `src/data/stockPhotos.ts`), labelled "Illustrative image". Replace them with your own.
 * Photos from the Stitch designs are AI-generated images with unclear usage rights. Replace them with your own project photos before launch.
 * Photos are low resolution (512px) copies from the Stitch designs; replace with real project photos.
 * Warranty is stated as 3 years everywhere (the Stitch confirmation screen said 5; the home page said 3).

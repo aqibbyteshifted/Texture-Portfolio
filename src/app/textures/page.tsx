@@ -8,9 +8,9 @@ import { getI18n } from "@/i18n/server";
 import { quoteHref } from "@/lib/quoteLink";
 
 export const metadata: Metadata = {
-  title: "Textures Catalog: Rockwall, Travertine, Microcement, Epoxy & More",
+  title: "Wall Texture Designs & Prices per Sq Ft",
   description:
-    "Browse Zain & Co's finishes for Lahore: rockwall, stucco, graffiato, wash terrazzo, travertine, nugdi, Nova paint, limewash, microcement, color crete, fair face, sand texture and epoxy flooring with transparent per sq ft pricing.",
+    "Compare rockwall, stucco, travertine, microcement, limewash and more with per sq ft prices, for Islamabad, Rawalpindi, Lahore and Karachi.",
   alternates: { canonical: "/textures" },
 };
 
@@ -22,7 +22,7 @@ export default async function TexturesPage() {
         as="h1"
         eyebrow={t("Architectural Portfolio")}
         title={t("Textures Catalog")}
-        description={t("{n} signature finishes, each engineered for Lahore's monsoon humidity and summer heat. Filter by environment, compare turnkey rates, and open any finish for full specifications.", { n: textures.length })}
+        description={t("{n} signature finishes, chosen to cope with monsoon rain and summer heat. Filter by environment, compare turnkey rates, and open any finish for full specifications.", { n: textures.length })}
         action={
           <div className="flex flex-wrap gap-2">
             <Button href="/compare" variant="secondary">
@@ -33,6 +33,7 @@ export default async function TexturesPage() {
         }
       />
       <div className="mt-10">
+        <h2 className="sr-only">{t("All wall texture finishes")}</h2>
         <TextureCatalog items={textures} />
       </div>
     </div>

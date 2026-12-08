@@ -36,7 +36,7 @@ export async function FaqSection() {
         <SectionHeading
           align="center"
           eyebrow={t("Common Queries")}
-          title={t("Frequently Asked Questions")}
+          title={t("Wall Texture Questions & Answers")}
           description={t("Transparent guidelines on texture longevity, square foot calculations, and application technicalities.")}
         />
         <div className="mt-10">

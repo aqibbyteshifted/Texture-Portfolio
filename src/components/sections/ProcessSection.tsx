@@ -11,7 +11,7 @@ export async function ProcessSection() {
       <SectionHeading
         align="center"
         eyebrow={t("Structured Workflow")}
-        title={t("Our 4-Step Seamless Process")}
+        title={t("Our 4-Step Wall Texturing Process")}
         description={t("From the initial consultation to final gloss and warranty issuance, enjoy peace of mind with complete professional transparency.")}
       />
       <ol className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

@@ -28,15 +28,15 @@ const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-nas
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Premium Wall Texture & Facade Finishes in Lahore, Islamabad, Rawalpindi & Karachi`,
+    default: `Wall Texture Islamabad, Rawalpindi, Lahore, Karachi | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "wall texture Lahore",
     "wall texture Islamabad",
     "wall texture Rawalpindi",
+    "wall texture Lahore",
     "wall texture Karachi",
     "rockwall texture Lahore",
     "Italian travertine plaster",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     siteName: site.name,
-    title: `${site.name} | Premium Wall Texture & Facade Finishes in Lahore, Islamabad, Rawalpindi & Karachi`,
+    title: `Wall Texture Islamabad, Rawalpindi, Lahore, Karachi | ${site.name}`,
     description: site.description,
-    images: [{ url: "/images/proj-dha-villa42.jpg", width: 1200, height: 630, alt: "Textured villa facade in DHA Lahore" }],
+    images: [{ url: "/images/proj-dha-villa42.jpg", width: 1200, height: 630, alt: "Textured villa facade" }],
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -76,20 +76,18 @@ const jsonLd = {
   priceRange: `PKR ${priceRange.min} - PKR ${priceRange.max} / sq ft`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Plot 18-C, Commercial Broadway, DHA Phase 5",
-    addressLocality: "Lahore",
+    streetAddress: "Car Chowk, near High Court Bar",
+    addressLocality: "Rawalpindi",
     addressRegion: "Punjab",
     addressCountry: "PK",
   },
-  geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "09:00",
     closes: "19:00",
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "120" },
-  areaServed: ["Lahore", "Islamabad", "Rawalpindi", "Karachi", "Faisalabad", "Multan"],
+  areaServed: ["Islamabad", "Rawalpindi", "Lahore", "Karachi", "Faisalabad", "Multan"],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

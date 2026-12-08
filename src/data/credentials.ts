@@ -11,7 +11,7 @@ export interface Credential {
 }
 
 /** Add `document: "/images/<scan>.jpg"` to show the actual certificate scan next to each card. */
-export const credentials: Credential[] = [
+const all: Credential[] = [
   {
     id: "pec",
     icon: "shield",
@@ -34,6 +34,9 @@ export const credentials: Credential[] = [
     description: "Covers flaking, debonding, hollow spots and UV colour fading, with a 48-hour repair response.",
   },
 ];
+
+/** Only credentials switched on in data/site.ts are listed. */
+export const credentials = all.filter((c) => (c.id === "pec" ? site.pec : c.id === "dha" ? site.dhaApproved : true));
 
 export const warrantyCoverage = [
   "Flaking, peeling and debonding",

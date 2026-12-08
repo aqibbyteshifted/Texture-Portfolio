@@ -53,9 +53,6 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
       <div className="mt-8" aria-live="polite">
         {project && (
           <section className="rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-7">
-            {project.demo && (
-              <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">{t("Demo project: shown only to illustrate how updates look.")}</p>
-            )}
             <dl className="grid gap-4 text-sm sm:grid-cols-2">
               <div><dt className="text-xs font-semibold text-ink-muted uppercase">{t("Client")}</dt><dd className="font-semibold"><bdi>{project.firstName}</bdi></dd></div>
               <div><dt className="text-xs font-semibold text-ink-muted uppercase">{t("Site")}</dt><dd className="font-semibold"><bdi>{project.area}</bdi></dd></div>

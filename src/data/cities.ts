@@ -22,18 +22,6 @@ export interface City {
  */
 export const cities: City[] = [
   {
-    id: "lahore",
-    name: msg("Lahore"),
-    structure: [
-      msg("Independent houses on marla and kanal plots, usually with boundary walls on all sides."),
-      msg("Two or three storeys are common, with a flat roof, a parapet wall and a mumty over the stairs."),
-      msg("Wide front elevations in DHA, Bahria Town and Gulberg that often combine two or more finishes."),
-    ],
-    climate: msg("Hot, dusty summers and a heavy monsoon: breathable, water-shedding exterior finishes matter most."),
-    layouts: ["house", "double", "boundary"],
-    freeVisit: true,
-  },
-  {
     id: "islamabad",
     name: msg("Islamabad"),
     structure: [
@@ -43,7 +31,7 @@ export const cities: City[] = [
     ],
     climate: msg("Frequent rain and cold winters: choose weather-resistant exterior systems and seal well."),
     layouts: ["sloped", "double", "house"],
-    freeVisit: false,
+    freeVisit: true,
   },
   {
     id: "rawalpindi",
@@ -55,7 +43,19 @@ export const cities: City[] = [
     ],
     climate: msg("Heavy monsoon and cold winters, with dense areas where access and scaffolding need planning."),
     layouts: ["portion", "double", "sloped"],
-    freeVisit: false,
+    freeVisit: true,
+  },
+  {
+    id: "lahore",
+    name: msg("Lahore"),
+    structure: [
+      msg("Independent houses on marla and kanal plots, usually with boundary walls on all sides."),
+      msg("Two or three storeys are common, with a flat roof, a parapet wall and a mumty over the stairs."),
+      msg("Wide front elevations in DHA, Bahria Town and Gulberg that often combine two or more finishes."),
+    ],
+    climate: msg("Hot, dusty summers and a heavy monsoon: breathable, water-shedding exterior finishes matter most."),
+    layouts: ["house", "double", "boundary"],
+    freeVisit: true,
   },
   {
     id: "karachi",

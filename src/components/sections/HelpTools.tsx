@@ -26,7 +26,7 @@ export async function HelpTools({ asPage = false }: { asPage?: boolean }) {
         as={asPage ? "h1" : "h2"}
         align="center"
         eyebrow={t("Help & Tools")}
-        title={t("Solve it before you call us")}
+        title={t("Free Wall Texture Tools & Help")}
         description={t("Free tools that answer the questions customers ask us most, in a couple of minutes.")}
       />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

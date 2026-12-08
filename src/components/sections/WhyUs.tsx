@@ -11,8 +11,8 @@ export async function WhyUs() {
       <SectionHeading
         align="center"
         eyebrow={t("Contractor Excellence")}
-        title={t("Engineered for Lahore's Climate")}
-        description={t("Why discerning architects, prominent DHA builders, and luxury homeowners in Lahore trust Zain & Co with their monumental walls.")}
+        title={t("Wall Textures Built for Pakistan's Climate")}
+        description={t("Why discerning architects, prominent DHA builders, and luxury homeowners trust Zain & Co with their monumental walls.")}
       />
 
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

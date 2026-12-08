@@ -5,7 +5,7 @@ import { getI18n } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Pre-Work Checklist for Your Texture Project",
-  description: "A printable checklist of what to do before, during and after a wall texture project in Lahore.",
+  description: "A printable checklist of what to do before, during and after a wall texture project.",
   alternates: { canonical: "/prepare" },
 };
 

@@ -17,7 +17,7 @@ export function BeforeAfterSlider({
   before,
   after,
   beforeLabel = "BEFORE: Raw Plaster Substrate",
-  afterLabel = "AFTER: Italian Travertine Finish",
+  afterLabel = "AFTER: Travertine Texture",
 }: Props) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);

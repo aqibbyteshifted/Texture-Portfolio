@@ -12,8 +12,8 @@ export async function TextureShowcase() {
     <section id="textures" className="container-page py-16 sm:py-24">
       <SectionHeading
         eyebrow={t("Architectural Portfolio")}
-        title={t("Our Texture Finishes")}
-        description={t("Engineered for Lahore's monsoon humidity and blistering summer heat. Breathable, UV-protected, and mold-resistant surfaces applied by seasoned karigars.")}
+        title={t("Our Wall Texture Finishes")}
+        description={t("Engineered for monsoon humidity and blistering summer heat. Breathable, UV-protected, and mold-resistant surfaces applied by seasoned karigars.")}
         action={
           <div className="flex flex-wrap gap-2 self-start sm:self-auto">
             <Button href="/compare" variant="secondary">

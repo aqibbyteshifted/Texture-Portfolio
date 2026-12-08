@@ -20,7 +20,7 @@ interface Props {
 
 export function TextureGallery({ title, badge, highlight, swatch, main, images }: Props) {
   const t = useT();
-  const all = [{ src: main, label: "Macro Detail" }, ...images];
+  const all = [{ src: main, label: main?.startsWith("/images/work/") ? "Our Work" : main?.startsWith("/images/preview/") ? "Elevation View" : "Macro Detail" }, ...images];
   const [active, setActive] = useState(0);
   const stock = stockPhotos[all[active].src ?? ""];
 
@@ -54,6 +54,7 @@ export function TextureGallery({ title, badge, highlight, swatch, main, images }
       {stock && (
         <p className="mt-2 text-xs text-ink-muted">
           {t("Illustrative image, not a Zain & Co project.")}{" "}
+          {stock.source && stock.licence && (
           <bdi>
             <a href={stock.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
               {stock.title}
@@ -63,6 +64,7 @@ export function TextureGallery({ title, badge, highlight, swatch, main, images }
               {stock.licence}
             </a>
           </bdi>
+          )}
         </p>
       )}
 

@@ -289,7 +289,7 @@ export function CostCalculator() {
           </p>
         </div>
         <p className="mt-3 text-[11px] leading-snug text-white/50">
-          {t("*Final price confirmed after complimentary on-site laser survey and surface moisture check in Lahore.")}
+          {t("*Final price confirmed after complimentary on-site laser survey and surface moisture check.")}
         </p>
 
         <div className="mt-6 grid gap-3">

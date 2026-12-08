@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { clip } from "@/lib/clip";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Calculator, CircleCheck, Columns3, House, Layers, Mountain, Star } from "lucide-react";
+import { ArrowRight, Calculator, CircleCheck, Columns3, House, Layers, Mountain } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
@@ -12,6 +13,8 @@ import { ProjectGrid } from "@/components/features/ProjectGrid";
 import { ShadePicker } from "@/components/features/ShadePicker";
 import { TextureCard } from "@/components/features/TextureCard";
 import { TextureGallery } from "@/components/features/TextureGallery";
+import { SampleBoards } from "@/components/sections/SampleBoards";
+import { TextureGuideSections } from "@/components/sections/TextureGuideSections";
 import { homeProjects, projects } from "@/data/projects";
 import { getShades } from "@/data/shades";
 import { getTexture, textures } from "@/data/textures";
@@ -19,6 +22,7 @@ import { site } from "@/data/site";
 import { getI18n } from "@/i18n/server";
 import { effectiveRate, hasOffer, hasRange, rateText, warrantyOf } from "@/lib/rates";
 import { quoteHref } from "@/lib/quoteLink";
+import { formatNumber } from "@/lib/format";
 import { waMessages, whatsappLink } from "@/lib/whatsapp";
 
 type Params = { slug: string };
@@ -31,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const texture = getTexture((await params).slug);
   if (!texture) return {};
   return {
-    title: `${texture.name} Finish in Lahore | ${rateText(texture)} / sq ft`,
-    description: `${texture.description.slice(0, 150)}…`,
+    title: `${texture.name} Price: ${rateText(texture)}/sq ft`,
+    description: clip(`${texture.name} in Islamabad, Rawalpindi, Lahore and Karachi. ${texture.description}`),
     alternates: { canonical: `/textures/${texture.slug}` },
     ...(texture.image ? { openGraph: { images: [{ url: texture.image }] } } : {}),
   };
@@ -51,12 +55,11 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${texture.name} Finish`,
+    name: texture.name,
     provider: { "@type": "HomeAndConstructionBusiness", name: site.group },
-    areaServed: "Lahore, Pakistan",
+    areaServed: ["Islamabad", "Rawalpindi", "Lahore", "Karachi"],
     description: texture.description,
     offers: { "@type": "Offer", priceCurrency: "PKR", price: effectiveRate(texture), unitText: "per sq ft" },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: texture.rating, reviewCount: texture.villas },
   };
 
   const specRows: [string, string][] = [
@@ -97,17 +100,12 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
           <h1 className="mt-3 text-4xl leading-[1.05] font-extrabold sm:text-5xl">{t(texture.name)}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft">
-            <span className="flex items-center gap-1" role="img" aria-label={t("Rated {rating} out of 5", { rating: texture.rating })}>
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} aria-hidden="true" className={`size-4 ${i < Math.round(texture.rating) ? "fill-amber-500 text-amber-500" : "text-line-strong"}`} />
-              ))}
-              <strong className="ms-1 text-ink">{texture.rating} / 5</strong>
-            </span>
-            <span aria-hidden="true">•</span>
-            <span>{t("{n}+ Lahore Villas", { n: texture.villas })}</span>
-            <span aria-hidden="true">•</span>
-            <span>{t("PEC Certified")}</span>
-            <span aria-hidden="true">•</span>
+            {site.pec && (
+              <>
+                <span>{t("PEC Certified")}</span>
+                <span aria-hidden="true">•</span>
+              </>
+            )}
             <span>{t("{n}-Year Written Warranty", { n: warrantyOf(texture) })}</span>
           </div>
 
@@ -116,7 +114,7 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
             <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               {hasOffer(texture) && <s className="text-lg text-ink-muted tnum">PKR {texture.rate}</s>}
               <span className="font-display text-4xl font-extrabold text-brand-600 tnum" dir="ltr">
-                {hasRange(texture) ? `PKR ${effectiveRate(texture)} – ${texture.rateMax}` : `PKR ${effectiveRate(texture)}`}
+                {hasRange(texture) ? `PKR ${formatNumber(effectiveRate(texture))} – ${formatNumber(texture.rateMax as number)}` : `PKR ${effectiveRate(texture)}`}
               </span>
               <span className="text-ink-soft">/ {t("sq ft")}</span>
               {hasOffer(texture) && (
@@ -171,13 +169,17 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
         </div>
       </section>
 
+      <SampleBoards texture={texture} />
+
+      <TextureGuideSections texture={texture} />
+
       {/* Performance */}
       <section className="border-y border-line bg-sunken/60 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow={t("Engineering Rigor")}
             title={t("Durability & Technical Performance")}
-            description={t("Tested against Punjab's extreme atmospheric variance, from sub-tropical monsoon showers to intense dry heatwaves.")}
+            description={t("How this finish handles sun, rain and daily use. Your engineer confirms what suits your wall at the site visit.")}
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {texture.performance.map((m, i) => (
@@ -235,7 +237,7 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
       {caseStudies.length > 0 && (
         <section className="border-y border-line bg-sunken/60 py-16 sm:py-20">
           <div className="container-page">
-            <SectionHeading eyebrow={t("Execution Portfolio")} title={t("Recent Projects in Lahore")} />
+            <SectionHeading eyebrow={t("Execution Portfolio")} title={t("Recent Projects")} />
             <div className="mt-8">
               <ProjectGrid projects={caseStudies} variant="spec" filterBy="sector" />
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatNumber } from "@/lib/format";
 import { useT } from "@/i18n/client";
 import { effectiveRate, hasOffer, hasRange } from "@/lib/rates";
 import { cn } from "@/lib/cn";
@@ -11,7 +12,7 @@ import type { Texture } from "@/types";
  */
 export function Rate({ texture, badge = false, className }: { texture: Texture; badge?: boolean; className?: string }) {
   const t = useT();
-  const price = hasRange(texture) ? `PKR ${effectiveRate(texture)} – ${texture.rateMax}` : `PKR ${effectiveRate(texture)}`;
+  const price = hasRange(texture) ? `PKR ${formatNumber(effectiveRate(texture))} – ${formatNumber(texture.rateMax as number)}` : `PKR ${effectiveRate(texture)}`;
   const offer = hasOffer(texture);
 
   return (

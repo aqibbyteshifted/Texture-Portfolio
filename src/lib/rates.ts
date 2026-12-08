@@ -1,3 +1,4 @@
+import { formatNumber } from "@/lib/format";
 import type { Texture } from "@/types";
 
 export const DEFAULT_WARRANTY_YEARS = 3;
@@ -17,5 +18,5 @@ export const warrantyOf = (t: Texture) => t.warrantyYears ?? DEFAULT_WARRANTY_YE
 
 /** Plain-text price for places that cannot render markup (select options, WhatsApp messages). */
 export function rateText(t: Texture) {
-  return hasRange(t) ? `PKR ${effectiveRate(t)}–${t.rateMax}` : `PKR ${effectiveRate(t)}`;
+  return hasRange(t) ? `PKR ${formatNumber(effectiveRate(t))}–${formatNumber(t.rateMax as number)}` : `PKR ${effectiveRate(t)}`;
 }

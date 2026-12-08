@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip } from "@/lib/clip";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!p) return {};
   return {
     title: `${p.title}, ${p.location}`,
-    description: `${p.description} ${p.type} project in ${p.location}, completed ${p.completed} by Zain & Co.`,
+    description: clip(`${p.description} ${p.type} project in ${p.location}, completed ${p.completed} by Zain & Co.`),
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { images: [{ url: p.image }] },
   };

@@ -38,7 +38,7 @@ export function AreaCostCalculator({ texture }: { texture: Texture }) {
           <h2 id={`${uid}-title`} className="mt-1 text-2xl font-bold sm:text-3xl">
             {t("{name} Area Cost Calculator", { name: t(texture.shortName) })}
           </h2>
-          <p className="mt-2 text-sm text-ink-soft">{t("Estimate material & master artisan application costs in Lahore.")}</p>
+          <p className="mt-2 text-sm text-ink-soft">{t("Estimate material & master artisan application costs.")}</p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <div>

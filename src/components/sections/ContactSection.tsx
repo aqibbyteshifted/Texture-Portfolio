@@ -23,7 +23,7 @@ export async function ContactSection() {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-brand-500 uppercase">{t("Direct Operations")}</p>
-          <h2 className="mt-2 text-[1.75rem] font-bold sm:text-4xl">{t("Get in Touch")}</h2>
+          <h2 className="mt-2 text-[1.75rem] font-bold sm:text-4xl">{t("Contact Our Wall Texture Team")}</h2>
           <p className="mt-3 text-ink-soft">
             {t("Visit our architectural texture studio or call our project estimators directly for technical support.")}
           </p>
@@ -31,7 +31,7 @@ export async function ContactSection() {
             <li className="flex gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-500"><MapPinned aria-hidden="true" className="size-6" /></span>
               <div>
-                <h3 className="font-sans text-base font-bold tracking-normal">{t("Lahore Head Office & Sample Studio")}</h3>
+                <h3 className="font-sans text-base font-bold tracking-normal">{t("Rawalpindi Office & Sample Studio")}</h3>
                 <p className="text-sm text-ink-soft"><bdi>{site.address}</bdi></p>
               </div>
             </li>
@@ -65,7 +65,7 @@ export async function ContactSection() {
             ))}
           </ul>
           <div className="grid gap-3">
-            <Button href={whatsappLink("Salam Zain & Co, I would like to talk about a wall-texture project in Lahore.")} variant="whatsapp" size="lg">
+            <Button href={whatsappLink("Salam Zain & Co, I would like to talk about a wall-texture project.")} variant="whatsapp" size="lg">
               <WhatsAppIcon className="size-5" /> {t("Chat on WhatsApp")}
             </Button>
             <Button href="/quote" size="lg">{t("Request a Free Quote")}</Button>
@@ -81,7 +81,7 @@ export async function ContactSection() {
           </Button>
         </div>
         <iframe
-          title={t("Map showing the Zain & Co studio in Lahore")}
+          title={t("Map showing the Zain & Co office in Rawalpindi")}
           src={mapSrc}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

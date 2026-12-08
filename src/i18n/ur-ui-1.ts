@@ -162,7 +162,7 @@ export const urUi1: Record<string, string> = {
   "Preferred Date": "پسندیدہ تاریخ",
   "Preferred Inspection Window": "معائنے کا پسندیدہ وقت",
   "Textures of Interest / Project Details": "دلچسپی کے ٹیکسچرز / پروجیکٹ کی تفصیل",
-  "e.g. Front elevation, 3,500 sq ft, Italian Travertine": "مثلاً سامنے کی ایلیویشن، 3,500 مربع فٹ، اٹالین ٹریورٹین",
+  "e.g. Front elevation, 3,500 sq ft, Travertine Texture": "مثلاً سامنے کی ایلیویشن، 3,500 مربع فٹ، ٹریورٹین ٹیکسچر",
   "Sending…": "بھیجا جا رہا ہے…",
   "Schedule Free On-Site Audit": "مفت آن سائٹ معائنہ طے کریں",
   "WhatsApp Instantly": "فوراً واٹس ایپ کریں",

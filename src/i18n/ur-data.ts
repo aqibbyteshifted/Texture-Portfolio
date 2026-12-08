@@ -91,7 +91,7 @@ export const urData: Record<string, string> = {
     "جی ہاں۔ 3,000 مربع فٹ سے بڑے اسٹیٹس اور کمرشل پروجیکٹس کے لیے ہم اسلام آباد/راولپنڈی، فیصل آباد، گوجرانوالہ، سیالکوٹ اور ملتان میں رہائش اور انجینئرنگ نگرانی کے ساتھ ٹیمیں بھیجتے ہیں۔",
 
   /* textures */
-  "Rockwall Aggregates": "راک وال ایگریگیٹس",
+  "Rockwall Texture": "راک وال ٹیکسچر",
   Rockwall: "راک وال",
   "10-Yr Durability": "10 سالہ پائیداری",
   "Weatherproof Shield": "موسم سے مکمل تحفظ",
@@ -100,11 +100,11 @@ export const urData: Record<string, string> = {
   "Rugged exterior stone": "مضبوط بیرونی پتھر",
   "Exterior & Boundary Specialist": "بیرونی اور چار دیواری کا ماہر",
   "Rockwall aggregates are chosen by Lahore's top residential architects to create strong visual anchoring against smooth glass, travertine, and architectural wood.":
-    "راک وال ایگریگیٹس لاہور کے بہترین رہائشی آرکیٹیکٹس چنتے ہیں تاکہ ہموار شیشے، ٹریورٹین اور لکڑی کے سامنے مضبوط بصری ٹھہراؤ بنے۔",
+    "راک وال ٹیکسچر لاہور کے بہترین رہائشی آرکیٹیکٹس چنتے ہیں تاکہ ہموار شیشے، ٹریورٹین اور لکڑی کے سامنے مضبوط بصری ٹھہراؤ بنے۔",
   "Exterior Boundary & Elevation": "بیرونی چار دیواری اور ایلیویشن",
   "Rugged Natural Mineral Stone": "سخت قدرتی معدنی پتھر",
   "24 Hours (Dry to Touch: 4h)": "24 گھنٹے (چھونے کے قابل: 4 گھنٹے)",
-  "Stucco Antico": "اسٹکو اینٹیکو",
+  "Stucco Texture": "اسٹکو ٹیکسچر",
   Stucco: "اسٹکو",
   "Marble Gloss": "ماربل چمک",
   "Wax Polished Finish": "ویکس پالش فنش",
@@ -112,8 +112,8 @@ export const urData: Record<string, string> = {
     "وینیشین طرز کا پالش شدہ ماربل پلستر جس میں کئی تہوں کی گہرائی، ریشمی فنش اور ہلکی روشنی کا انعکاس ہے، رسمی ڈرائنگ رومز کے لیے۔",
   "Venetian marble gloss": "وینیشین ماربل چمک",
   "Venetian Plaster Specialist": "وینیشین پلستر کا ماہر",
-  "Stucco Antico gives formal spaces the depth of polished stone without the weight or cost of slabs.":
-    "اسٹکو اینٹیکو رسمی جگہوں کو سلیبوں کے وزن اور خرچ کے بغیر پالش پتھر جیسی گہرائی دیتا ہے۔",
+  "Stucco Texture gives formal spaces the depth of polished stone without the weight or cost of slabs.":
+    "اسٹکو ٹیکسچر رسمی جگہوں کو سلیبوں کے وزن اور خرچ کے بغیر پالش پتھر جیسی گہرائی دیتا ہے۔",
   "Interior Drawing & Dining Rooms": "اندرونی ڈرائنگ اور ڈائننگ روم",
   "Silky Polished Marble": "ریشمی پالش ماربل",
   "36 Hours (Dry to Touch: 5h)": "36 گھنٹے (چھونے کے قابل: 5 گھنٹے)",
@@ -142,7 +142,7 @@ export const urData: Record<string, string> = {
   "Columns, Steps, Planters & Feature Walls": "ستون، سیڑھیاں، گملے اور فیچر دیواریں",
   "Exposed Chip, Lightly Rough": "نمایاں چپس، ہلکی کھردری",
   "7 Days Full Cure (Walk-Safe: 48h)": "7 دن میں مکمل خشک (چلنے کے قابل: 48 گھنٹے)",
-  "Italian Travertine": "اٹالین ٹریورٹین",
+  "Travertine Texture": "ٹریورٹین ٹیکسچر",
   Travertine: "ٹریورٹین",
   "Luxury Choice": "لگژری انتخاب",
   "Natural Earth Sediments": "قدرتی مٹی کی تہیں",
@@ -150,8 +150,8 @@ export const urData: Record<string, string> = {
     "لگژری اندرونی فیچر دیواروں، ڈبل ہائٹ سیڑھیوں اور نمایاں سامنے کے فیسیڈز کے لیے اصلی اٹالین رگ دار چونا پتھر فنش۔",
   "Veined limestone plaster": "رگ دار چونا پتھر پلستر",
   "Luxury Interior & Facade Specialist": "لگژری اندرونی اور فیسیڈ ماہر",
-  "Italian Travertine anchors luxury interiors and facades with the warmth and veining of natural stone.":
-    "اٹالین ٹریورٹین لگژری اندرونی حصوں اور فیسیڈز کو قدرتی پتھر کی گرمی اور رگوں سے مضبوطی دیتا ہے۔",
+  "Travertine Texture anchors luxury interiors and facades with the warmth and veining of natural stone.":
+    "ٹریورٹین ٹیکسچر لگژری اندرونی حصوں اور فیسیڈز کو قدرتی پتھر کی گرمی اور رگوں سے مضبوطی دیتا ہے۔",
   "Interior Feature Walls & Facades": "اندرونی فیچر دیواریں اور فیسیڈز",
   "Smooth Veined Limestone": "ہموار رگ دار چونا پتھر",
   "24 Hours (Dry to Touch: 3h)": "24 گھنٹے (چھونے کے قابل: 3 گھنٹے)",
@@ -218,7 +218,7 @@ export const urData: Record<string, string> = {
 
   /* projects */
   "Villa 42 Main Elevation": "ولا 42 کی مین ایلیویشن",
-  "Combined 4,200 sq ft Rockwall charcoal finish with Italian travertine bands.": "4,200 مربع فٹ راک وال چارکول فنش، اٹالین ٹریورٹین کی پٹیوں کے ساتھ۔",
+  "Combined 4,200 sq ft Rockwall charcoal finish with Italian travertine bands.": "4,200 مربع فٹ راک وال چارکول فنش، ٹریورٹین ٹیکسچر کی پٹیوں کے ساتھ۔",
   "2 Kanal Residential": "2 کنال رہائشی",
   "Full Elevation & Boundary": "مکمل ایلیویشن اور چار دیواری",
   "DHA Lahore": "ڈی ایچ اے لاہور",
@@ -263,13 +263,13 @@ export const urData: Record<string, string> = {
   Elevation: "ایلیویشن",
   "Johar Town": "جوہر ٹاؤن",
   "Executive Bungalow": "ایگزیکٹو بنگلہ",
-  "Polished Stucco Antico Venetian plaster with warm greige alabaster sheen.": "پالش شدہ اسٹکو اینٹیکو وینیشین پلستر، گرم گریج الابسٹر چمک کے ساتھ۔",
+  "Polished Stucco Texture Venetian plaster with warm greige alabaster sheen.": "پالش شدہ اسٹکو ٹیکسچر وینیشین پلستر، گرم گریج الابسٹر چمک کے ساتھ۔",
   "Formal Drawing & Dining": "رسمی ڈرائنگ اور ڈائننگ",
   "Design Studio Gallery": "ڈیزائن اسٹوڈیو گیلری",
   "Artisan travertine troweled finish across 4,200 sq ft exterior elevation.": "4,200 مربع فٹ بیرونی ایلیویشن پر کاریگر کا ٹرول کیا ہوا ٹریورٹین فنش۔",
   "Boutique Showroom Facade": "بوتیک شو روم فیسیڈ",
   "WAPDA Town": "واپڈا ٹاؤن",
-  "Italian Travertine Feature Wall": "اٹالین ٹریورٹین فیچر دیوار",
+  "Travertine Texture Feature Wall": "ٹریورٹین ٹیکسچر فیچر دیوار",
   "Terracotta Microcement Bedroom": "ٹیراکوٹا مائیکرو سیمنٹ بیڈروم",
   All: "سب",
 

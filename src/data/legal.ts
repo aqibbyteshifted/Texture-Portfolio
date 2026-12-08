@@ -24,7 +24,7 @@ export const termsSections: LegalSection[] = [
     id: "about",
     title: "1. About these terms",
     body: [
-      `These terms explain how ${site.name} ("we", "us") works with clients in Lahore and the rest of Punjab on wall-texture, facade-finish and flooring projects, and how you may use this website. By asking for a quotation, booking a site visit or signing a work order you agree to them. If a signed contract or work order says something different, the signed document comes first.`,
+      `These terms explain how ${site.name} ("we", "us") works with clients in Islamabad, Rawalpindi, Lahore, Karachi and other cities on wall-texture, facade-finish and flooring projects, and how you may use this website. By asking for a quotation, booking a site visit or signing a work order you agree to them. If a signed contract or work order says something different, the signed document comes first.`,
     ],
   },
   {
@@ -64,6 +64,7 @@ export const termsSections: LegalSection[] = [
       "Clear access to the site on agreed working days, with water and electricity available.",
       "Surfaces that are structurally sound. Active seepage, leaking pipes or rising damp should be repaired first or disclosed at survey.",
       "A named person who can approve colours, samples and any change of scope.",
+      "Outside Islamabad, Rawalpindi, Lahore and Karachi, the property owner provides accommodation for our team. The team's food is arranged and paid by Zain & Co.",
       "Delays caused by access, weather or late decisions can move the schedule; we will tell you promptly.",
     ],
   },
@@ -83,7 +84,7 @@ export const termsSections: LegalSection[] = [
     list: [
       "Covered: delamination, flaking, hollow spots and UV colour fading caused by workmanship or material fault.",
       "Not covered: damage from structural movement, leaks or seepage from outside the finished layer, impact or vandalism, harsh chemicals or pressure washing, repainting or alterations by others, and normal weathering of natural-look finishes.",
-      "To claim, use the form on the Warranty page or contact the office with photos. We aim to inspect within 48 hours in Lahore.",
+      "To claim, use the form on the Warranty page or contact the office with photos. We aim to inspect within 48 hours in Rawalpindi and Islamabad.",
       "The warranty applies only to projects paid in full.",
     ],
   },
@@ -121,8 +122,8 @@ export const termsSections: LegalSection[] = [
   {
     id: "image-credits",
     title: "12. Image credits",
-    body: ["Photos marked as illustrative are licence-free images, resized for this website. They are not Zain & Co projects."],
-    list: Object.values(stockPhotos).map(
+    body: ["Photos marked as illustrative are not Zain & Co projects. Licence-free images, resized for this website, are credited below."],
+    list: Object.values(stockPhotos).filter((p) => p.licence).map(
       (p) => `${p.finish}: "${p.title}"${p.creator ? ` by ${p.creator}` : ""}, ${p.licence}. ${p.source}`,
     ),
   },
@@ -137,7 +138,7 @@ export const termsSections: LegalSection[] = [
     id: "disputes",
     title: "14. Disputes and governing law",
     body: [
-      "If something goes wrong, please talk to us first; most issues are solved on a site visit. If we cannot agree, the parties will try mediation before going to court. These terms are governed by the laws of Pakistan and the courts of Lahore have jurisdiction.",
+      "If something goes wrong, please talk to us first; most issues are solved on a site visit. If we cannot agree, the parties will try mediation before going to court. These terms are governed by the laws of Pakistan and the courts of Rawalpindi have jurisdiction.",
     ],
   },
   {
@@ -154,7 +155,7 @@ export const privacySections: LegalSection[] = [
     id: "who",
     title: "1. Who we are",
     body: [
-      `${site.name} is a wall-texture and facade-finishes contractor based in Lahore. This policy explains what personal information we collect through this website, why, and the choices you have.`,
+      `${site.name} is a wall-texture and facade-finishes contractor based in Rawalpindi. This policy explains what personal information we collect through this website, why, and the choices you have.`,
     ],
   },
   {

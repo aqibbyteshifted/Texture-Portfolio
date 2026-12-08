@@ -7,7 +7,7 @@ import { getI18n } from "@/i18n/server";
 export const metadata: Metadata = {
   title: "Request a Free Quote & Site Visit",
   description:
-    "Get an itemized wall texture estimate in 3 quick steps. Free laser measurement, moisture check and 1x1 ft physical sample boards anywhere in Lahore.",
+    "Get an itemized wall texture estimate in 3 quick steps. Free laser measurement, moisture check and 1x1 ft physical sample boards in Rawalpindi, Islamabad and Lahore.",
   alternates: { canonical: "/quote" },
 };
 

@@ -152,7 +152,7 @@ export function ConfirmationView() {
             <div>
               <dt className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">{t("Assigned Operational Desk")}</dt>
               <dd className="mt-1 flex items-center gap-1.5 font-semibold">
-                <MapPin aria-hidden="true" className="size-4 text-brand-500" /> {t("Lahore DHA & Gulberg Zone")}
+                <MapPin aria-hidden="true" className="size-4 text-brand-500" /> {t("Islamabad & Rawalpindi Zone")}
               </dd>
             </div>
           </dl>
@@ -274,7 +274,7 @@ export function ConfirmationView() {
             <PaymentPolicy compact />
 
             <section className="rounded-2xl border border-line bg-sunken p-5 text-sm">
-              <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-brand-600 uppercase"><Store aria-hidden="true" className="size-4" /> {t("Visit Lahore Experience Studio")}</p>
+              <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-brand-600 uppercase"><Store aria-hidden="true" className="size-4" /> {t("Visit Our Rawalpindi Office")}</p>
               <p className="mt-2 text-ink-soft">{t("Want to see 50+ monolithic wall textures in person under balanced architectural lighting?")}</p>
               <p className="mt-3 font-bold">{site.studio.name}</p>
               <p className="text-ink-soft"><bdi>{site.studio.address}</bdi></p>

@@ -12,8 +12,8 @@ export async function CalculatorSection() {
         <SectionHeading
           align="center"
           eyebrow={t("Live Project Budgeting")}
-          title={t("Instant Cost & Material Calculator")}
-          description={t("Calculate turnkey expenditure including imported raw materials, primer preparation coats, scaffolding, and artisan labour in Lahore.")}
+          title={t("Wall Texture Cost & Material Calculator")}
+          description={t("Calculate turnkey expenditure including imported raw materials, primer preparation coats, scaffolding, and artisan labour.")}
         />
         <Reveal className="mt-10">
           <CostCalculator />

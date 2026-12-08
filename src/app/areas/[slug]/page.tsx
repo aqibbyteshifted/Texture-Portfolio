@@ -29,9 +29,12 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const area = getArea((await params).slug);
   if (!area) return {};
+  const city = getCity(area.city)!.name;
+  const place = area.seoName ?? area.name;
+  const where = place.includes(city) ? place : `${place}, ${city}`;
   return {
-    title: `Wall Texture & Facade Finishes in ${area.name}`,
-    description: `Rockwall, travertine, stucco, microcement, limewash and epoxy finishes in ${area.name}, ${area.city[0].toUpperCase()}${area.city.slice(1)}. Laser measurement, sample boards and a written warranty from Zain & Co.`,
+    title: `Wall Texture in ${place}`,
+    description: `Rockwall, travertine, stucco and microcement textures in ${where}. Laser measurement, sample boards and a written warranty.`,
     alternates: { canonical: `/areas/${area.slug}` },
   };
 }
@@ -43,7 +46,6 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
   const name = t(area.name);
   const city = getCity(area.city)!;
   const cityName = t(city.name);
-  const isLahore = city.id === "lahore";
   const surcharge = locationOptions.find((l) => l.value === area.locationValue)?.surcharge ?? 0;
 
   const local = allProjects.filter((p) => area.sectors.includes(p.sector));
@@ -53,10 +55,10 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
   const faqs = [
     {
       id: "a1",
-      question: isLahore ? t("Do you offer free site visits in {area}?", { area: name }) : t("How does a site survey work in {area}?", { area: name }),
-      answer: isLahore
+      question: city.freeVisit ? t("Do you offer free site visits in {area}?", { area: name }) : t("How does a site survey work in {area}?", { area: name }),
+      answer: city.freeVisit
         ? t("Yes. Our site engineer visits {area} with a laser meter and 1×1 ft sample boards to measure your walls and check them for dampness, at no cost and with no obligation.", { area: name })
-        : t("Message us your plot size and location and we will arrange a survey with a laser meter and sample boards. Travel and logistics for projects outside Lahore are shown in your estimate.", { area: name }),
+        : t("Message us your plot size and location and we will arrange a survey with a laser meter and sample boards. Any travel and logistics charge for your city is shown in your estimate.", { area: name }),
     },
     {
       id: "a2",
@@ -66,9 +68,9 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
     {
       id: "a3",
       question: t("How much does wall texturing cost in {area}?", { area: name }),
-      answer: isLahore
-        ? t("Turnkey rates run from PKR {min} to PKR {max} per sq ft depending on the finish, with the same rates across Lahore. Use the calculator for an instant estimate for your wall.", { min: priceRange.min, max: priceRange.max })
-        : t("Turnkey rates run from PKR {min} to PKR {max} per sq ft depending on the finish, plus a {pct}% logistics charge for projects outside Lahore. Use the calculator for an instant estimate for your wall.", { min: priceRange.min, max: priceRange.max, pct: Math.round(surcharge * 100) }),
+      answer: surcharge === 0
+        ? t("Turnkey rates run from PKR {min} to PKR {max} per sq ft depending on the finish, with no extra travel charge in {city}. Use the calculator for an instant estimate for your wall.", { min: priceRange.min, max: priceRange.max, city: cityName })
+        : t("Turnkey rates run from PKR {min} to PKR {max} per sq ft depending on the finish, plus a {pct}% logistics charge in {city}. Use the calculator for an instant estimate for your wall.", { min: priceRange.min, max: priceRange.max, pct: Math.round(surcharge * 100), city: cityName }),
     },
   ];
 
@@ -106,13 +108,13 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
 
       <section className="container-page py-10 sm:py-14">
         <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold tracking-wider text-brand-600 uppercase">
-          <MapPin aria-hidden="true" className="size-3.5" /> {isLahore ? t("Free site visits in {area}", { area: name }) : t("Now serving {area}", { area: name })}
+          <MapPin aria-hidden="true" className="size-3.5" /> {city.freeVisit ? t("Free site visits in {area}", { area: name }) : t("Now serving {area}", { area: name })}
         </p>
         <h1 className="mt-4 max-w-3xl text-4xl leading-[1.05] font-extrabold sm:text-5xl">
           {t("Wall Texture & Facade Finishes in {area}", { area: name })}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          {isLahore
+          {city.freeVisit
             ? t("Boundary walls, front elevations, porch pillars, feature walls and floors in {area}: finished by our in-house karigars with a free laser survey, physical sample boards and a stamped written warranty.", { area: name })
             : t("Boundary walls, front elevations, porch pillars, feature walls and floors in {area}: finished by our trained karigars with a laser survey, physical sample boards and a stamped written warranty.", { area: name })}
         </p>
