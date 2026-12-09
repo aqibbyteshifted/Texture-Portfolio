@@ -20,7 +20,7 @@ const quickLinks = [
   { label: msg("Request Free Estimate"), href: "/quote" },
   { label: msg("Help & Tools"), href: "/help" },
   { label: msg("Track Your Project"), href: "/track" },
-  { label: msg("Frequently Asked Questions"), href: "/#faq" },
+  { label: msg("Frequently Asked Questions"), href: "/faq" },
 ];
 
 export async function Footer() {

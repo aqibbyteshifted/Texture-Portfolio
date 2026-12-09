@@ -296,28 +296,6 @@ export const textureGuides: Record<string, TextureGuide> = {
     care: ["Dust with a soft cloth.", "Wipe light marks gently.", "Repaint the full wall rather than a spot."],
     faqs: [{ q: "How long is a room out of use?", a: "Usually a short time, since coats dry quickly. We confirm the schedule after seeing the wall condition." }],
   },
-  "graphy-texture": {
-    overview: [
-      "Graphy Texture is a hand-made wall finish in which lines, strokes and layers are worked into a coat of decorative compound. The result sits somewhere between paint and sculpture: flat enough to live with, textured enough to catch the light.",
-      "Because the pattern is drawn on the wall by a craftsman, it is never repeated exactly. Many clients choose it for one feature wall instead of wallpaper or a wooden panel, where it adds interest without seams or edges that can lift.",
-    ],
-    madeOf: ["A decorative texture compound in a base colour", "Hand tools such as trowels, combs and brushes to draw the pattern", "Optional colour or metallic highlights", "Primer under the coat and a protective coat on top where needed"],
-    steps: [
-      ["Inspect the wall", "We check for cracks, damp and uneven areas before agreeing the design."],
-      ["Prepare the surface", "The wall is cleaned, repaired and levelled so the pattern sits evenly."],
-      ["Base coat", "Primer and the base colour or compound go on first."],
-      ["Draw the pattern", "Lines and strokes are worked by hand to match the approved sample."],
-      ["Protect and finish", "Colour highlights are added and a protective coat is applied where the room needs it."],
-    ],
-    limits: ["Graphy is planned for interior walls only.", "A hand-made pattern cannot be matched stroke for stroke if a section has to be redone later.", "It does not hide damp or structural cracks; those must be treated first."],
-    care: ["Dust with a soft dry cloth.", "Wipe marks gently with a barely damp cloth.", "Avoid scrubbing pads and harsh cleaners."],
-    faqs: [
-      { q: "Can I choose the direction and look of the pattern?", a: "Yes. Direction, spacing, depth and colour are agreed on a sample board, and the wall follows the sample you approve." },
-      { q: "Is Graphy a good replacement for wallpaper?", a: "For a feature wall, many people prefer it: there are no joins, nothing to peel, and the pattern is made for your wall alone." },
-      { q: "Can Graphy be used outside?", a: "We plan it for interior walls. For an outside wall, a finish such as Graffiato or Rockwall is the better choice." },
-      { q: "Which cities do you work in?", a: "Islamabad and Rawalpindi first, then Lahore and Karachi. Ask us about other cities." },
-    ],
-  },
   "velvet-texture": {
     overview: [
       "Velvet Texture is a decorative interior coating with metallic pigment. Two tones sit together on the wall, and the shade seems to move as the light changes or as you walk past it.",

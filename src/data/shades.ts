@@ -61,15 +61,6 @@ export const shades: Record<string, Shade[]> = {
     ["Stone Grey", "#8d8a84"],
     ["Cream", "#e4d8c0"],
   ]),
-  "graphy-texture": build("GR", [
-    ["Warm Grey", "#9a948b"],
-    ["Beige", "#cdbd9f"],
-    ["Cream", "#e6dcc6"],
-    ["Brown", "#7a5a43"],
-    ["Charcoal", "#444446"],
-    ["Gold", "#b99a55"],
-    ["Silver", "#aeb1b4"],
-  ]),
   "velvet-texture": build("VT", [
     ["Gold", "#b89a5c"],
     ["Silver", "#a9acb0"],

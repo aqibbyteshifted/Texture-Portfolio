@@ -12,7 +12,6 @@ export type TextureCategory =
   | "Color Crete"
   | "Fair Face"
   | "Sand Texture"
-  | "Graphy"
   | "Velvet"
   | "Epoxy Flooring";
 
@@ -115,6 +114,8 @@ export interface Testimonial {
 
 export interface Faq {
   id: string;
+  /** Shown on the home page. Every question is on /faq. */
+  home?: boolean;
   question: string;
   answer: string;
 }
