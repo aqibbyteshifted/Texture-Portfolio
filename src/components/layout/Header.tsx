@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Clock, Menu, Phone, X } from "lucide-react";
+import { ShortlistLink } from "@/components/layout/ShortlistLink";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/Button";
@@ -89,7 +90,7 @@ export function Header() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-[13.5px] font-medium text-ink-soft transition-colors hover:text-ink",
+                  "rounded-md px-3 py-2 text-[13.5px] whitespace-nowrap font-medium text-ink-soft transition-colors hover:text-ink",
                   isActive(link.href) && "bg-brand-50 text-brand-600",
                 )}
               >
@@ -97,6 +98,8 @@ export function Header() {
               </Link>
             ))}
           </nav>
+
+          <ShortlistLink />
 
           <div className="hidden items-center gap-2 md:flex">
             <LanguageToggle className="lg:hidden" />

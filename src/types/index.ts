@@ -12,6 +12,8 @@ export type TextureCategory =
   | "Color Crete"
   | "Fair Face"
   | "Sand Texture"
+  | "Graphy"
+  | "Velvet"
   | "Epoxy Flooring";
 
 /** Decides which bill-of-material template the estimate shows. */

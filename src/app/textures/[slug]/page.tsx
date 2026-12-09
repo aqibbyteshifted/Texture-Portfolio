@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextureImage } from "@/components/ui/TextureImage";
+import { ShortlistButton } from "@/components/features/ShortlistButton";
 import { AreaCostCalculator } from "@/components/features/AreaCostCalculator";
 import { ProjectGrid } from "@/components/features/ProjectGrid";
 import { ShadePicker } from "@/components/features/ShadePicker";
@@ -164,6 +165,7 @@ export default async function TextureDetailPage({ params }: { params: Promise<Pa
               <WhatsAppIcon className="size-5" /> {t("Request 1x1 ft Sample Board")}
             </Button>
           </div>
+          <ShortlistButton slug={texture.slug} label className="mt-3" />
           {shades.length > 0 && (
             <Link href="#shades" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">
               <span className="flex -space-x-1.5 rtl:space-x-reverse">

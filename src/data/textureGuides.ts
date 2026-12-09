@@ -296,6 +296,50 @@ export const textureGuides: Record<string, TextureGuide> = {
     care: ["Dust with a soft cloth.", "Wipe light marks gently.", "Repaint the full wall rather than a spot."],
     faqs: [{ q: "How long is a room out of use?", a: "Usually a short time, since coats dry quickly. We confirm the schedule after seeing the wall condition." }],
   },
+  "graphy-texture": {
+    overview: [
+      "Graphy Texture is a hand-made wall finish in which lines, strokes and layers are worked into a coat of decorative compound. The result sits somewhere between paint and sculpture: flat enough to live with, textured enough to catch the light.",
+      "Because the pattern is drawn on the wall by a craftsman, it is never repeated exactly. Many clients choose it for one feature wall instead of wallpaper or a wooden panel, where it adds interest without seams or edges that can lift.",
+    ],
+    madeOf: ["A decorative texture compound in a base colour", "Hand tools such as trowels, combs and brushes to draw the pattern", "Optional colour or metallic highlights", "Primer under the coat and a protective coat on top where needed"],
+    steps: [
+      ["Inspect the wall", "We check for cracks, damp and uneven areas before agreeing the design."],
+      ["Prepare the surface", "The wall is cleaned, repaired and levelled so the pattern sits evenly."],
+      ["Base coat", "Primer and the base colour or compound go on first."],
+      ["Draw the pattern", "Lines and strokes are worked by hand to match the approved sample."],
+      ["Protect and finish", "Colour highlights are added and a protective coat is applied where the room needs it."],
+    ],
+    limits: ["Graphy is planned for interior walls only.", "A hand-made pattern cannot be matched stroke for stroke if a section has to be redone later.", "It does not hide damp or structural cracks; those must be treated first."],
+    care: ["Dust with a soft dry cloth.", "Wipe marks gently with a barely damp cloth.", "Avoid scrubbing pads and harsh cleaners."],
+    faqs: [
+      { q: "Can I choose the direction and look of the pattern?", a: "Yes. Direction, spacing, depth and colour are agreed on a sample board, and the wall follows the sample you approve." },
+      { q: "Is Graphy a good replacement for wallpaper?", a: "For a feature wall, many people prefer it: there are no joins, nothing to peel, and the pattern is made for your wall alone." },
+      { q: "Can Graphy be used outside?", a: "We plan it for interior walls. For an outside wall, a finish such as Graffiato or Rockwall is the better choice." },
+      { q: "Which cities do you work in?", a: "Islamabad and Rawalpindi first, then Lahore and Karachi. Ask us about other cities." },
+    ],
+  },
+  "velvet-texture": {
+    overview: [
+      "Velvet Texture is a decorative interior coating with metallic pigment. Two tones sit together on the wall, and the shade seems to move as the light changes or as you walk past it.",
+      "It suits a wall that is lit in the evening, such as a lounge feature wall, a lobby or a boutique. The surface is smooth, so it is also easy to live with.",
+    ],
+    madeOf: ["A metallic decorative coating tinted to your shade", "A base coat in a matching tone", "Smooth putty and primer underneath"],
+    steps: [
+      ["Smooth the wall", "The wall is levelled with putty and sanded so the sheen is not broken by bumps."],
+      ["Prime and base coat", "A primer and a base coat in a matching tone go on first."],
+      ["First coat", "The first coat of Velvet is applied evenly by roller or trowel."],
+      ["Build the effect", "A second coat is worked in circular or cross-hatch strokes to create the velvet movement."],
+      ["Dry and cure", "The room is left to dry between coats and to cure before furniture goes back."],
+    ],
+    limits: ["Velvet is an interior finish.", "The wall needs to be dry, clean and smooth first, because a metallic sheen shows every flaw.", "A small touch-up can show; a full wall is repainted to keep the tone even."],
+    care: ["Wipe with a soft damp cloth.", "Do not use abrasive pads or strong chemical cleaners.", "Keep the wall dry and free of leaks."],
+    faqs: [
+      { q: "Which colours are available?", a: "Gold, silver, bronze and pearl are the most common, and a custom tint can be matched on a sample." },
+      { q: "How is Velvet different from Nova Paint?", a: "Nova Paint is a soft, suede-like matte finish. Velvet adds a metallic sheen that shifts with the light." },
+      { q: "How long does a room stay out of use?", a: "Usually a short time. The coats need a few hours between them and about a day or two to cure. We confirm the schedule after seeing the wall." },
+      { q: "Can Velvet go on an outside wall?", a: "We plan it for interior walls only." },
+    ],
+  },
   limewash: {
     overview: [
       "Limewash is one of the oldest wall coatings: slaked lime thinned with water and brushed on in layers. It dries to a chalky, cloudy matte surface.",

@@ -6,6 +6,7 @@ import { Analytics } from "@/components/layout/Analytics";
 import { ReferralCapture } from "@/components/layout/ReferralCapture";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { EstimatePrompt } from "@/components/layout/EstimatePrompt";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { site } from "@/data/site";
 import { priceRange } from "@/data/textures";
@@ -112,6 +113,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main">{children}</main>
           <Footer />
           <FloatingActions />
+          <EstimatePrompt />
           <Analytics />
           <Suspense fallback={null}>
             <ReferralCapture />

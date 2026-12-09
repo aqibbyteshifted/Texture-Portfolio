@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronRight, ShieldCheck } from "lucide-react";
+import { ShortlistButton } from "@/components/features/ShortlistButton";
 import { Rate } from "@/components/ui/Rate";
 import { TextureImage } from "@/components/ui/TextureImage";
 import { stockPhotos } from "@/data/stockPhotos";
@@ -51,12 +52,15 @@ export function TextureCard({ texture, priority = false }: { texture: Texture; p
           <span className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
             <ShieldCheck aria-hidden="true" className="size-4 text-brand-500" /> {t(texture.feature)}
           </span>
-          <Link
-            href={`/textures/${texture.slug}`}
-            className="flex items-center gap-0.5 text-[13px] font-bold text-brand-600 hover:text-brand-700"
+          <div className="flex items-center gap-2">
+            <ShortlistButton slug={texture.slug} />
+            <Link
+              href={`/textures/${texture.slug}`}
+              className="flex items-center gap-0.5 text-[13px] font-bold text-brand-600 hover:text-brand-700"
           >
             {t("View & Estimate")} <ChevronRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
           </Link>
+          </div>
         </div>
       </div>
     </article>

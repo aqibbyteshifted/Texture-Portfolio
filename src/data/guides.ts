@@ -112,6 +112,8 @@ export const looksBySlug: Record<string, string[]> = {
   "italian-travertine": ["stone"],
   "nugdi-texture": ["classic"],
   "nova-paint": ["soft", "smooth"],
+  "graphy-texture": ["classic"],
+  "velvet-texture": ["soft", "smooth"],
   limewash: ["soft", "classic"],
   microcement: ["smooth", "concrete"],
   "color-crete": ["concrete", "smooth"],

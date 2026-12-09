@@ -62,6 +62,8 @@ const effectFor: Record<string, PatternKind> = {
   "italian-travertine": "veins",
   "nugdi-texture": "coarse",
   "nova-paint": "smooth",
+  "graphy-texture": "veins",
+  "velvet-texture": "smooth",
   "color-crete": "cloud",
   "fair-face": "fine",
   "sand-texture": "fine",

@@ -69,6 +69,24 @@ export async function TextureGuideSections({ texture }: { texture: Texture }) {
         ))}
       </div>
 
+      <div className="mt-14 rounded-card border border-line bg-sunken/60 p-6 sm:p-8">
+        <h2 className="text-2xl font-extrabold">{t("What affects the final price")}</h2>
+        <p className="mt-2 text-sm text-ink-soft">{t("The rate shown on this page is the starting point. Your final price is confirmed after the site survey, and depends on:")}</p>
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          {[
+            t("The condition of the wall and any repair needed first"),
+            t("The exact measured area"),
+            t("The design and how detailed it is"),
+            t("The colour and shade you choose"),
+            t("The project location"),
+          ].map((x) => (
+            <li key={x} className="flex gap-2.5 text-sm text-ink-soft">
+              <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-500" /> {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <h2 className="mt-14 text-2xl font-extrabold">{t("{name}: common questions", { name })}</h2>
       <div dir="ltr" lang="en" className="mt-5 grid gap-3">
         {guide.faqs.map((f) => (

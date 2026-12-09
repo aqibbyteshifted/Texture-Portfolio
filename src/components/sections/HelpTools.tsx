@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardCheck, House, ListChecks, Route, Ruler, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
+import { ClipboardCheck, Heart, House, Wallet, ListChecks, Route, Ruler, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getI18n } from "@/i18n/server";
 import { msg } from "@/i18n/config";
@@ -8,6 +8,8 @@ export const helpTools: { href: string; icon: LucideIcon; title: string; text: s
   { href: "/house-estimator", icon: House, title: msg("Whole-House Estimate"), text: msg("Front, sides, upper floors, mumty and boundary walls in one estimate.") },
   { href: "/wall-doctor", icon: Stethoscope, title: msg("Wall Doctor"), text: msg("Damp, cracks or peeling? Tick what you see and get a repair plan.") },
   { href: "/finish-finder", icon: Sparkles, title: msg("Finish Finder"), text: msg("Three questions, three finishes that fit your budget and taste.") },
+  { href: "/budget", icon: Wallet, title: msg("Budget Planner"), text: msg("Start from your budget and see how many sq ft each finish covers.") },
+  { href: "/shortlist", icon: Heart, title: msg("My Shortlist"), text: msg("Save the finishes you like and send the list on WhatsApp.") },
   { href: "/measure", icon: Ruler, title: msg("Measure & Convert"), text: msg("Add up your walls and switch between sq ft, marla and sq m.") },
   { href: "/prepare", icon: ListChecks, title: msg("Pre-Work Checklist"), text: msg("What to do before, during and after the crew arrives. Printable.") },
   { href: "/track", icon: Route, title: msg("Track Your Project"), text: msg("Enter your project code to see which stage your work is at.") },
